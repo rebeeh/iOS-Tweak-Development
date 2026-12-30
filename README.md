@@ -78,6 +78,7 @@ flowchart TD
 | 09 | [Preferences & Settings](tutorials/09-preferences-and-settings/README.md) | `PSListController`, `Root.plist`, Darwin notifications |
 | 10 | [Debugging](tutorials/10-debugging/README.md) | `os_log`, `iproxy` + `debugserver` + **LLDB**, **Frida**, `.ips` logs |
 | 11 | [Packaging & Installation](tutorials/11-packaging-and-installation/README.md) | `FINALPACKAGE=1`, `dpkg-deb` verification, Sileo/Zebra/`dpkg` |
+| 12 | [Advanced Project Organization](tutorials/12-advanced-project-organization/README.md) | `Headers/`, `Shared/`, `Modules/`, `SUBPROJECTS`, `layout/`, `.lproj` |
 
 ---
 
@@ -103,6 +104,7 @@ flowchart TD
 - [Rootful vs. Rootless](docs/rootful-vs-rootless.md) — `/var/jb`, `THEOS_PACKAGE_SCHEME`, `<rootless.h>`
 - [Development Environment](docs/development-environment.md) — Toolchain setup & compatibility matrix
 - [Theos Architecture](docs/theos-architecture.md) — Build pipeline & Makefile variables
+- [Advanced Project Organization](docs/advanced-project-organization.md) — Scaling large tweaks (`Headers/`, `Shared/`, `SUBPROJECTS`, `layout/`)
 - [Logos Fundamentals](docs/logos-fundamentals.md) — Complete directive reference
 - [Objective-C Runtime](docs/objective-c-runtime.md) — `libobjc` APIs and type encodings
 - [Swift Runtime](docs/swift-runtime.md) — Dispatch, mangling, and Orion

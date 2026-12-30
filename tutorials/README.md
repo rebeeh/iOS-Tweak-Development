@@ -13,3 +13,4 @@
 | 09 | [Preferences & Settings](09-preferences-and-settings/README.md) | Intermediate / Advanced |
 | 10 | [Debugging](10-debugging/README.md) | Advanced |
 | 11 | [Packaging & Installation](11-packaging-and-installation/README.md) | Advanced |
+| 12 | [Advanced Project Organization](12-advanced-project-organization/README.md) | Advanced |

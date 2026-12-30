@@ -6,6 +6,7 @@
 - [Rootful vs. Rootless](rootful-vs-rootless.md)
 - [Development Environment](development-environment.md)
 - [Theos Architecture](theos-architecture.md)
+- [Advanced Project Organization](advanced-project-organization.md)
 - [Logos Fundamentals](logos-fundamentals.md)
 - [Objective-C Runtime](objective-c-runtime.md)
 - [Swift Runtime](swift-runtime.md)
