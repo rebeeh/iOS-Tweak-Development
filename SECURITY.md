@@ -7,8 +7,13 @@ This repository is an educational resource for iOS jailbreak tweak development, 
 - Learning how iOS, Mach-O binaries, Objective-C, and Swift runtimes work.
 - Developing legitimate system customizations and debugging tools for devices you own.
 - Conducting authorized security research and compatibility testing.
+- Auditing StoreKit, entitlement, and TLS pinning implementations in your own applications or under explicit written authorization.
 
 **Prohibited content:** This repository does not host or accept malware, unauthorized device exploits, piracy tools, or instructions for bypassing third-party authentication, payment, or subscription entitlement systems.
+
+## License & Third-Party Notices
+
+This repository's original documentation and educational code are licensed under the [MIT License](LICENSE) and provided "as is" without warranty or liability. Any third-party projects referenced for architectural analysis (such as `Satella` under AGPL-3.0) remain subject to their respective upstream licenses.
 
 ## Reporting Issues
 

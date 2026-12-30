@@ -147,3 +147,4 @@ Install via `make install THEOS_PACKAGE_SCHEME=rootless` or open the `.deb` in S
 - [Advanced Project Organization](../../docs/advanced-project-organization.md)
 - [Example 07: Modular Tweak](../../examples/modular-tweak/README.md)
 - [Theos Architecture](../../docs/theos-architecture.md)
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../13-entitlement-gates-and-storekit/README.md)

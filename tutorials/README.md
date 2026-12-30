@@ -14,3 +14,4 @@
 | 10 | [Debugging](10-debugging/README.md) | Advanced |
 | 11 | [Packaging & Installation](11-packaging-and-installation/README.md) | Advanced |
 | 12 | [Advanced Project Organization](12-advanced-project-organization/README.md) | Advanced |
+| 13 | [Entitlement Gates & StoreKit Analysis](13-entitlement-gates-and-storekit/README.md) | Advanced |

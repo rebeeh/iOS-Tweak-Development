@@ -79,6 +79,7 @@ flowchart TD
 | 10 | [Debugging](tutorials/10-debugging/README.md) | `os_log`, `iproxy` + `debugserver` + **LLDB**, **Frida**, `.ips` logs |
 | 11 | [Packaging & Installation](tutorials/11-packaging-and-installation/README.md) | `FINALPACKAGE=1`, `dpkg-deb` verification, Sileo/Zebra/`dpkg` |
 | 12 | [Advanced Project Organization](tutorials/12-advanced-project-organization/README.md) | `Headers/`, `Shared/`, `Modules/`, `SUBPROJECTS`, `layout/`, `.lproj` |
+| 13 | [Entitlement Gates & StoreKit Analysis](tutorials/13-entitlement-gates-and-storekit/README.md) | Gate triage, StoreKit 1/2, `Satella` anatomy, TLS pinning, `AppAttest` limits |
 
 ---
 
