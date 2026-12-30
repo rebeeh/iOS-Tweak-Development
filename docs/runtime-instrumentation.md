@@ -1,3 +1,5 @@
+[Home](../README.md) › [Docs](README.md) › **Runtime Instrumentation**
+
 # Runtime Instrumentation & Application Analysis
 
 Runtime instrumentation allows developers and researchers to observe how an application behaves while running—discovering classes, tracing method calls, and inspecting Mach-O structures in an authorized research environment.
@@ -7,9 +9,12 @@ Runtime instrumentation allows developers and researchers to observe how an appl
 | Technique | Tools | What It Reveals |
 | :--- | :--- | :--- |
 | **Mach-O & Symbol Inspection** | `otool -L`, `nm`, `strings`, `class-dump` / `dsdump` | Linked frameworks, Objective-C classes, Swift mangled symbols, entitlements |
-| **Dynamic Instrumentation** | **Frida** (`frida-trace`, `frida -U`) | Live Objective-C/Swift calls, arguments, return values, memory inspection |
-| **Interactive Debugging** | **LLDB** + `debugserver` | Breakpoints, register inspection (`x0`–`x30`), backtraces, instruction stepping |
-| **C Function Rebinding** | **fishhook** (`rebind_symbols`) | Intercepting imported C functions via `dyld` symbol tables |
+| **Dynamic Instrumentation** | [**Frida**](https://frida.re/docs/ios/) (`frida-trace`, `frida -U`), `objection` | Live Objective-C/Swift calls, arguments, return values, memory inspection |
+| **Interactive Debugging** | [**LLDB** + `debugserver`](debugging.md#2-interactive-debugging-with-lldb) | Breakpoints, register inspection (`x0`–`x30`), backtraces, instruction stepping |
+| **C Function Rebinding** | [**fishhook**](https://github.com/facebook/fishhook) (`rebind_symbols`) | Intercepting imported C functions via `dyld` symbol tables |
+| **Network Traffic Inspection** | `mitmproxy`, `Egern` | TLS pinning behavior, API schemas, signed JWS payloads |
+
+See [Development & Inspection Tools](../resources/development-tools.md) for the complete tool reference.
 
 ## 2. Inspecting Objective-C & Swift Binaries
 
@@ -26,9 +31,12 @@ dsdump --objc --swift TargetApp
 nm -gU TargetApp | swift demangle
 ```
 
+> [!TIP]
+> On fat Mach-O binaries, thin to the `arm64` slice (`lipo TargetApp -thin arm64 -output TargetApp.arm64`) before loading into Ghidra or IDA unless you specifically need `arm64e` PAC encodings.
+
 ## 3. Frida on Rootless iOS
 
-Frida **16.1.5+** natively supports rootless `/var/jb` paths (`/var/jb/usr/sbin/frida-server`).
+Frida **16.1.5+** (verified through **17.x**) natively supports [rootless](rootful-vs-rootless.md) `/var/jb` paths (`/var/jb/usr/sbin/frida-server`).
 
 ### Quick Workflow
 1. Install `frida` on your host: `pip install frida-tools`
@@ -58,18 +66,25 @@ Frida **16.1.5+** natively supports rootless `/var/jb` paths (`/var/jb/usr/sbin/
 `fishhook` rebinds external C symbols by modifying pointers in `__DATA,__la_symbol_ptr` and `__DATA,__nl_symbol_ptr` (or `__AUTH_CONST` variants where supported).
 
 **When to use `fishhook` vs. `MSHookFunction` (ElleKit):**
-- Use **ElleKit / `MSHookFunction`** for global inline hooking across all loaded images in a jailbroken process.
+- Use **[ElleKit](jailbreak-architecture.md) / `MSHookFunction`** for global inline hooking across all loaded images in a jailbroken process.
 - Use **`fishhook`** when you only want to rebind imported C symbols for a specific Mach-O image without inline instruction patching.
-- **Limitation**: `fishhook` cannot hook `static` or unexported internal functions, and does not intercept calls made internally by other system frameworks unless those images are also rebound.
+- **Limitation**: `fishhook` cannot hook `static` or unexported internal functions, and does not intercept calls made internally by other system frameworks unless those images are also rebound. On iOS 15+ with chained fixups, many binds are non-lazy, reducing `fishhook` coverage compared to `MSHookFunction`.
 
 ## 5. Application Security Mechanisms (Educational Overview)
 
-Modern apps often implement defensive mechanisms for integrity and compliance:
+Modern apps often implement defensive mechanisms (RASP) for integrity and compliance:
 
-- **Jailbreak Detection**: Checking for `/var/jb`, `/Applications/Sileo.app`, `DYLD_INSERT_LIBRARIES`, or attempting `fork()` / `stat()` on restricted paths.
+- **Jailbreak Detection**: Checking for `/var/jb`, `/Applications/Sileo.app`, `DYLD_INSERT_LIBRARIES`, or scanning `_dyld_get_image_name` and `stat()`.
 - **Anti-Debugging**: Calling `ptrace(PT_DENY_ATTACH, ...)` or checking `sysctl` `P_TRACED` flags.
 - **Code Signature & Integrity Checks**: Validating `LC_CODE_SIGNATURE` or Mach-O `__TEXT` checksums at runtime.
-- **DeviceCheck / App Attest & Remote Authorization**: Server-side cryptographic attestation and receipt/entitlement validation.
+- **DeviceCheck / App Attest & Remote Authorization**: Server-side cryptographic attestation and signed StoreKit 2 JWS validation—covered in [Tutorial 13 Lesson 07](../tutorials/13-entitlement-gates-and-storekit/07-limits-and-server-authoritative-design.md).
 
 > [!IMPORTANT]
-> Understanding these mechanisms helps researchers document app behavior and diagnose compatibility issues (such as why a debugging tool triggers a crash). Never use instrumentation to bypass third-party authentication, payment, or subscription authorization systems.
+> Understanding these mechanisms helps researchers document app behavior and diagnose compatibility issues (such as why a debugging tool triggers a crash). Never use instrumentation to circumvent third-party authentication, payment, or subscription authorization systems; see [SECURITY.md](../SECURITY.md).
+
+## Further Reading
+
+- [Tutorial 10: Debugging Tweaks with Logs, LLDB, and Frida](../tutorials/10-debugging/README.md)
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md)
+- [Debugging Guide](debugging.md)
+- [iOS Architecture](ios-architecture.md)

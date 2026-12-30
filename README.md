@@ -1,19 +1,21 @@
 # iOS Tweak Development Academy
 
-A comprehensive, practical, beginner-to-advanced open-source learning resource for **iOS jailbreak tweak development** using **Theos**, **Logos**, **Objective-C**, **Swift (Orion)**, and runtime instrumentation (**Frida** & **LLDB**).
+A comprehensive, practical, beginner-to-advanced open-source learning resource for **iOS jailbreak tweak development** and **runtime analysis** using **Theos**, **Logos**, **Objective-C**, **Swift (Orion & Jinx)**, **Frida**, and **LLDB**.
 
 **Philosophy:** `Learn → Understand → Build → Test → Debug → Improve`
 
 > [!NOTE]
-> *Ecosystem & tooling research verified as of December 2026.* Example tweak projects in this repository were authored as educational references and were **not** compiled or executed on a physical device in the authoring environment; always verify builds with your local Theos + iOS SDK toolchain.
+> *Ecosystem & tooling research verified as of December 2026.* Example tweak projects in this repository were authored as educational references and were **not** compiled or executed on a physical device in the authoring environment; always verify builds with your local [Theos + iOS SDK toolchain](docs/development-environment.md).
 
 ---
 
 ## Why This Repository Exists
 
-Most iOS tweak tutorials online are fragmented, outdated (assuming legacy rootful `/Library` paths or Cydia Substrate on iOS 12–14), or skip the underlying runtime mechanics. This repository provides a structured, modern curriculum covering **rootless (`/var/jb`)** and **rootful** architectures, **ElleKit**, **Procursus**, **Sileo/Zebra**, and authorized runtime inspection.
+Most iOS tweak tutorials online are fragmented, outdated (assuming legacy rootful `/Library` paths or Cydia Substrate on iOS 12–14), or skip the underlying runtime mechanics. This repository provides a structured, modern curriculum covering **rootless (`/var/jb`)** and **rootful** architectures, **ElleKit**, **Procursus**, **Sileo/Zebra**, and authorized runtime inspection across **iOS 15–26**.
 
 ## How Tweaks Work (Overview)
+
+See the source diagram in [tweak-loading-flow.mmd](diagrams/tweak-loading-flow.mmd).
 
 ```mermaid
 flowchart TD
@@ -56,6 +58,8 @@ flowchart TD
 
 ## Learning Roadmap & Tutorials
 
+Browse the full [Tutorials Index](tutorials/README.md).
+
 ### Beginner Level
 | # | Tutorial | Key Topics |
 | :-: | :--- | :--- |
@@ -85,6 +89,8 @@ flowchart TD
 
 ## Practical Example Projects
 
+See the [Examples Index](examples/README.md) and reusable starter [Templates](templates/README.md).
+
 | Project | Description |
 | :--- | :--- |
 | [hello-world](examples/hello-world/README.md) | Minimal `SpringBoard` hook with dual rootless/rootful Makefile |
@@ -99,8 +105,10 @@ flowchart TD
 
 ## Core Documentation & Architecture Guides
 
+Browse the [Documentation Hub](docs/README.md) or jump straight to a guide:
+
 - [Introduction](docs/introduction.md) — Ecosystem overview and philosophy
-- [iOS Architecture](docs/ios-architecture.md) — XNU, `dyld`, Mach-O, code signing, entitlements, sandbox
+- [iOS Architecture](docs/ios-architecture.md) — XNU, `dyld`, Mach-O, code signing, TXM, entitlements, sandbox
 - [Jailbreak Architecture](docs/jailbreak-architecture.md) — Dopamine, palera1n, Procursus, ElleKit vs. legacy engines
 - [Rootful vs. Rootless](docs/rootful-vs-rootless.md) — `/var/jb`, `THEOS_PACKAGE_SCHEME`, `<rootless.h>`
 - [Development Environment](docs/development-environment.md) — Toolchain setup & compatibility matrix
@@ -108,18 +116,18 @@ flowchart TD
 - [Advanced Project Organization](docs/advanced-project-organization.md) — Scaling large tweaks (`Headers/`, `Shared/`, `SUBPROJECTS`, `layout/`)
 - [Logos Fundamentals](docs/logos-fundamentals.md) — Complete directive reference
 - [Objective-C Runtime](docs/objective-c-runtime.md) — `libobjc` APIs and type encodings
-- [Swift Runtime](docs/swift-runtime.md) — Dispatch, mangling, and Orion
+- [Swift Runtime](docs/swift-runtime.md) — Dispatch, mangling, Orion, and Jinx
 - [Runtime Instrumentation](docs/runtime-instrumentation.md) — Frida, `fishhook`, Mach-O inspection, security mechanisms
 - [Debugging](docs/debugging.md) — `os_log`, LLDB, Safe Mode, crash analysis
 - [Packaging](docs/packaging.md) — `control`, filter `.plist`, installation methods
-- [Troubleshooting](docs/troubleshooting.md) — Common errors and fixes
+- [Troubleshooting](docs/troubleshooting.md) — Common build, runtime, and PAC errors
 - [Glossary](docs/glossary.md) — Key terminology
 
 ---
 
 ## Rootless vs. Rootful Compatibility Overview
 
-| Setting | Rootless (iOS 15–18+ Standard) | Rootful (Legacy / Special Cases) |
+| Setting | Rootless (iOS 15–26 Standard) | Rootful (Legacy / Special Cases) |
 | :--- | :--- | :--- |
 | **Jailbreak Prefix** | `/var/jb` | `/` |
 | **Tweak Directory** | `/var/jb/Library/MobileSubstrate/DynamicLibraries/` | `/Library/MobileSubstrate/DynamicLibraries/` |
@@ -134,7 +142,7 @@ flowchart TD
 ```text
 ios-tweak-development/
 ├── docs/          # Architecture, runtime, and workflow reference guides
-├── tutorials/     # 11-part beginner-to-advanced curriculum
+├── tutorials/     # 13-module beginner-to-advanced curriculum
 ├── examples/      # 7 complete educational tweak projects
 ├── templates/     # 5 reusable starter templates (basic, rootless, rootful, prefs, modular)
 ├── diagrams/      # Mermaid (.mmd) architecture diagrams
@@ -146,4 +154,5 @@ ios-tweak-development/
 
 - Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a PR.
 - All security and runtime-inspection content is strictly for **authorized research, compatibility testing, and education** — see [SECURITY.md](SECURITY.md).
+- See [Curated Resources](resources/README.md) and [Architecture Diagrams](diagrams/README.md) for external references and visual diagrams.
 - Licensed under the [MIT License](LICENSE).

@@ -1,6 +1,8 @@
+[Home](../README.md) › [Docs](README.md) › **Packaging & Distribution**
+
 # Packaging & Distribution
 
-Theos packages tweaks into standard Debian (`.deb`) archives using `dpkg-deb`. Understanding the `control` file, filter `.plist`, and installation paths prevents most packaging errors.
+[Theos](theos-architecture.md) packages tweaks into standard Debian (`.deb`) archives using `dpkg-deb`. Understanding the `control` file, filter `.plist`, and installation paths prevents most packaging errors.
 
 ## 1. The `control` File
 
@@ -19,7 +21,7 @@ Depends: mobilesubstrate (>= 0.9.5000)
 ```
 
 > [!NOTE]
-> When `THEOS_PACKAGE_SCHEME = rootless` is set, Theos automatically overrides `Architecture:` to `iphoneos-arm64` during packaging. Keep `Architecture: iphoneos-arm` in your source `control` file if you want the same project to build for both rootful and rootless.
+> When `THEOS_PACKAGE_SCHEME = rootless` is set, Theos automatically overrides `Architecture:` to `iphoneos-arm64` during packaging (see [Rootful vs. Rootless](rootful-vs-rootless.md)). Keep `Architecture: iphoneos-arm` in your source `control` file if you want the same project to build for both rootful and rootless.
 
 ## 2. Target Filter `.plist`
 
@@ -64,10 +66,13 @@ Alongside `MyTweak.dylib`, Theos installs `MyTweak.plist` into `DynamicLibraries
 </dict>
 ```
 
+> [!TIP]
+> Verify your `.deb` directory layout before shipping with `dpkg-deb -c packages/*.deb`—rootless tweaks must stage under `./var/jb/Library/MobileSubstrate/DynamicLibraries/`.
+
 ## 3. Installing `.deb` Packages on Device
 
 ### Option A: Automated via Theos (`make do`)
-Requires OpenSSH on the device and `THEOS_DEVICE_IP` / `THEOS_DEVICE_PORT` configured:
+Requires OpenSSH on the device and `THEOS_DEVICE_IP` / `THEOS_DEVICE_PORT` configured (see [Development Environment](development-environment.md)):
 ```bash
 export THEOS_DEVICE_IP=localhost
 export THEOS_DEVICE_PORT=2222
@@ -87,3 +92,14 @@ make clean package install THEOS_PACKAGE_SCHEME=rootless
   sbreload
   ```
   *(If `sbreload` is not available, use `killall -9 SpringBoard`.)*
+
+## 4. Non-Jailbroken (Jailed) `.ipa` Packaging Overview
+
+On non-jailbroken devices (e.g., `TrollStore` / `TrollFools` or sideloading), tweaks are packaged directly inside `Payload/<App>.app/Frameworks/` via `insert_dylib` / `optool` and re-signed with `codesign` or `ldid`. Note that changing the Team ID breaks original `keychain-access-groups` and App Group entitlements unless preserved (as with `TrollFools`)—see [Tutorial 13 Lesson 04](../tutorials/13-entitlement-gates-and-storekit/04-satella-anatomy-and-observer-indirection.md#6-preference-gates--jailed-packaging).
+
+## Further Reading
+
+- [Tutorial 05: Targeting Applications](../tutorials/05-targeting-applications/README.md)
+- [Tutorial 11: Packaging & Installation](../tutorials/11-packaging-and-installation/README.md)
+- [Advanced Project Organization](advanced-project-organization.md)
+- [Troubleshooting Guide](troubleshooting.md)

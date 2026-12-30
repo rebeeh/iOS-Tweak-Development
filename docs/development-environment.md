@@ -1,8 +1,11 @@
+[Home](../README.md) › [Docs](README.md) › **Development Environment**
+
 # Development Environment Setup
 
-*Research and ecosystem verification date: December 2026.*
+> [!NOTE]
+> *Research and ecosystem verification date: December 2026.*
 
-You can build iOS tweaks on **macOS**, **Linux**, **Windows (WSL2)**, or **directly on a jailbroken iOS device**. macOS with Xcode provides the most seamless Swift/iOS SDK experience, while Linux and WSL2 use a cross-compilation toolchain managed by Theos.
+You can build iOS tweaks on **macOS**, **Linux**, **Windows (WSL2)**, or **directly on a jailbroken iOS device**. macOS with Xcode provides the most seamless Swift/iOS SDK experience, while Linux and WSL2 use a cross-compilation toolchain managed by [Theos](theos-architecture.md).
 
 ## Host Platform Comparison
 
@@ -12,6 +15,9 @@ You can build iOS tweaks on **macOS**, **Linux**, **Windows (WSL2)**, or **direc
 | **Linux (Debian/Ubuntu/Fedora)** | Theos iOS Linux toolchain (`clang`, `ld64`, `ldid`) | Supported via Theos toolchain | `make package install` over SSH/`iproxy` | Requires `curl`, `git`, `perl`, `fakeroot`, `dpkg` |
 | **Windows (WSL2)** | Same as Linux | Same as Linux | SSH / `iproxy` | Must clone Theos inside the Linux filesystem (`~/theos`), not `/mnt/c` |
 | **Jailbroken iOS** | Procursus `clang`, `ldid`, `make`, `dpkg` | Limited / heavier | Direct `dpkg -i` | Good for quick edits; slower for large projects |
+
+> [!WARNING]
+> On **Windows (WSL2)**, cloning Theos into `/mnt/c/...` breaks Unix file permissions and slows GNU Make dramatically. Always install into your native WSL2 Linux home directory (`~/theos`).
 
 ## 1. Installing Theos
 
@@ -41,7 +47,7 @@ Theos must always be installed and run as a **normal user** (never `root`).
    ```
 
 ### Jailbroken iOS Device (Procursus)
-1. Ensure you have Procursus repositories configured in Sileo or Zebra.
+1. Ensure you have [Procursus](jailbreak-architecture.md#bootstrap-architecture-procursus) repositories configured in Sileo or Zebra.
 2. Install prerequisites as root:
    ```bash
    apt-get update && apt-get install bash curl sudo coreutils xz-utils
@@ -67,12 +73,15 @@ ls $THEOS/sdks
 ## 3. Packaging & Signing Tools
 
 - **`ldid` (Link Identity Editor)**: Applies ad-hoc code signatures and XML entitlements to Mach-O binaries. Theos bundles or downloads `ldid` during setup.
-- **`dpkg-deb`**: Builds `.deb` Debian packages from the staged layout. On macOS, installed via Homebrew (`brew install dpkg`) or bundled by Theos setup.
+- **`dpkg-deb`**: Builds `.deb` Debian packages from the staged layout—see [Packaging](packaging.md). On macOS, installed via Homebrew (`brew install dpkg`) or bundled by Theos setup.
 - **`iproxy` (`libusbmuxd`)**: Forwards device SSH port `22` to localhost `2222` over USB for fast, reliable `make install` without Wi-Fi drops:
   ```bash
   iproxy 2222 22
   ```
   Then set `THEOS_DEVICE_IP = localhost` and `THEOS_DEVICE_PORT = 2222` in your shell or `Makefile`.
+
+> [!TIP]
+> Running `iproxy 2222 22` in a background terminal lets you use both `make do` and `lldb` + `debugserver` reliably over USB even when device Wi-Fi sleeps.
 
 ## 4. Compatibility Matrix
 
@@ -82,5 +91,12 @@ ls $THEOS/sdks
 | **iOS SDK** | iPhoneOS 14.5 – 16.5+ SDKs | `$THEOS/sdks` | [github.com/theos/sdks](https://github.com/theos/sdks) |
 | **Clang / LLVM** | Apple Clang (Xcode) or Theos LLVM toolchain | macOS / Linux | Included with Xcode / Theos |
 | **dpkg** | `dpkg-deb` (Procursus on device) | Host & Device | Procursus / Homebrew / apt |
-| **Frida** | `16.1.5+` for native `/var/jb` rootless | Rootless & Rootful iOS | [frida.re](https://frida.re/) |
-| **LLDB** | Xcode LLDB + entitled `debugserver` | macOS host → iOS device | Xcode DeviceSupport |
+| **Frida** | `16.1.5+` (`17.x` verified) for native `/var/jb` rootless | Rootless & Rootful iOS | [frida.re](https://frida.re/) |
+| **LLDB** | Xcode LLDB + entitled `debugserver` | macOS host → iOS device | [Debugging Guide](debugging.md) |
+
+## Further Reading
+
+- [Tutorial 01: Getting Started](../tutorials/01-getting-started/README.md)
+- [Theos Architecture](theos-architecture.md)
+- [Development Tools Reference](../resources/development-tools.md)
+- [Troubleshooting Guide](troubleshooting.md)

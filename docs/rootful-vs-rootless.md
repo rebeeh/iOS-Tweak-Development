@@ -1,14 +1,17 @@
+[Home](../README.md) › [Docs](README.md) › **Rootful vs. Rootless**
+
 # Rootful vs. Rootless Jailbreaks
 
-*Research and ecosystem verification date: December 2026.*
+> [!NOTE]
+> *Research and ecosystem verification date: December 2026.*
 
-Starting with iOS 15, Apple sealed the root system volume with **SSV (Signed System Volume)**. Modifying `/` breaks the cryptographic seal and prevents the device from booting. As a result, modern jailbreaks (Dopamine, palera1n rootless) use a **rootless** architecture.
+Starting with iOS 15, Apple sealed the root system volume with **SSV (Signed System Volume)**. Modifying `/` breaks the cryptographic seal and prevents the device from booting. As a result, modern jailbreaks (Dopamine, `palera1n` rootless) use a **rootless** architecture.
 
 ## Side-by-Side Comparison
 
 | Aspect | Rootless (Modern Standard) | Rootful (Legacy / Special Cases) |
 | :--- | :--- | :--- |
-| **iOS Versions** | iOS 15 – 18+ | iOS 14 and earlier (or palera1n rootful on A8–A11) |
+| **iOS Versions** | iOS 15–26 | iOS 14 and earlier (or `palera1n` rootful on A8–A11) |
 | **Jailbreak Root Prefix** | `/var/jb` | `/` |
 | **Tweak `.dylib` & `.plist` Path** | `/var/jb/Library/MobileSubstrate/DynamicLibraries/` | `/Library/MobileSubstrate/DynamicLibraries/` |
 | **Preference Bundles Path** | `/var/jb/Library/PreferenceLoader/Preferences/` | `/Library/PreferenceLoader/Preferences/` |
@@ -20,7 +23,7 @@ Starting with iOS 15, Apple sealed the root system volume with **SSV (Signed Sys
 
 ## How Theos Handles Rootless (`THEOS_PACKAGE_SCHEME = rootless`)
 
-When you set `THEOS_PACKAGE_SCHEME = rootless` in your `Makefile` (or pass it on the command line: `make package THEOS_PACKAGE_SCHEME=rootless`), Theos automatically:
+When you set `THEOS_PACKAGE_SCHEME = rootless` in your `Makefile` (or pass it on the command line: `make package THEOS_PACKAGE_SCHEME=rootless`), [Theos](theos-architecture.md) automatically:
 
 1. Sets `THEOS_PACKAGE_INSTALL_PREFIX = /var/jb`, staging all packaged files under `/var/jb` inside the `.deb`.
 2. Sets the Debian architecture to `iphoneos-arm64` (standard for rootless Procursus packages).
@@ -54,7 +57,8 @@ Build commands:
 
 ## Writing Path-Safe Code with `<rootless.h>`
 
-Hardcoding `/Library/...` or `/usr/bin/...` fails on rootless devices. Use `<rootless.h>` so paths resolve correctly at compile time for both schemes:
+> [!TIP]
+> Hardcoding `/Library/...` or `/usr/bin/...` fails on rootless devices. Always wrap filesystem paths in `<rootless.h>` macros so a single codebase compiles cleanly for both rootless and rootful targets.
 
 ```objc
 #import <rootless.h>
@@ -71,3 +75,10 @@ NSString *bundlePath = ROOT_PATH_NS(@"/Library/Application Support/MyTweak/Asset
 
 > [!NOTE]
 > User preference files written by `NSUserDefaults` / `CFPreferences` via PreferenceLoader are typically stored under `/var/mobile/Library/Preferences/` on both rootless and rootful devices. However, **inside sandboxed third-party apps**, direct filesystem reads of `/var/mobile/Library/Preferences/` may be blocked by the sandbox—use `NSUserDefaults` with `suiteName` or IPC mechanisms when targeting sandboxed apps.
+
+## Further Reading
+
+- [Tutorial 03: Understanding Makefiles](../tutorials/03-understanding-makefiles/README.md)
+- [Jailbreak Architecture](jailbreak-architecture.md)
+- [Theos Architecture](theos-architecture.md)
+- [Packaging & Distribution](packaging.md)

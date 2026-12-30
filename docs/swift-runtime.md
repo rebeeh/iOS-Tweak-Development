@@ -1,14 +1,17 @@
+[Home](../README.md) › [Docs](README.md) › **Swift Runtime**
+
 # Swift Runtime & Interoperability in Tweaks
 
-*Research and ecosystem verification date: December 2026.*
+> [!NOTE]
+> *Research and ecosystem verification date: December 2026.*
 
-Modern iOS apps increasingly use **Swift** and **SwiftUI** instead of Objective-C. Unlike Objective-C, Swift does not send every call through `objc_msgSend`. Understanding how Swift dispatches methods is essential when inspecting or hooking Swift-based targets.
+Modern iOS apps increasingly use **Swift** and **SwiftUI** instead of [Objective-C](objective-c-runtime.md). Unlike Objective-C, Swift does not send every call through `objc_msgSend`. Understanding how Swift dispatches methods is essential when inspecting or hooking Swift-based targets.
 
 ## Swift Method Dispatch Mechanisms
 
-1. **Direct / Static Dispatch**: Final classes, `struct` methods, `enum` methods, and `private` functions are resolved at compile time. There is no Objective-C selector to hook; hooking requires inline function hooking (`MSHookFunction` / ElleKit) on the symbol address.
+1. **Direct / Static Dispatch**: Final classes, `struct` methods, `enum` methods, and `private` functions are resolved at compile time. There is no Objective-C selector to hook; hooking requires inline function hooking (`MSHookFunction` / [ElleKit](jailbreak-architecture.md)) on the symbol address.
 2. **Vtable (Witness Table) Dispatch**: Non-final class methods and protocol methods dispatch through virtual method tables (`vtable`) or protocol witness tables (`PWT`).
-3. **Dynamic (`@objc dynamic`) Dispatch**: Methods marked `@objc dynamic` (or subclasses of `NSObject` / `UIViewController` overrides like `viewDidLoad`) participate in Objective-C message dispatch and **can be hooked directly with Logos `%hook`**.
+3. **Dynamic (`@objc dynamic`) Dispatch**: Methods marked `@objc dynamic` (or subclasses of `NSObject` / `UIViewController` overrides like `viewDidLoad`) participate in Objective-C message dispatch and **can be hooked directly with [Logos](logos-fundamentals.md) `%hook`**.
 
 ## Swift Symbol Mangling
 
@@ -24,9 +27,13 @@ You can demangle symbols on macOS or Linux (with Swift installed):
 swift demangle '_$s9MyAppCore14SessionManagerC11isLoggedInSbyF'
 ```
 
-## Writing Tweaks in Swift with Orion
+## Writing Tweaks in Swift: Orion and Jinx
 
-Logos (`.x`/`.xm`) cannot parse `.swift` files. To write hooks in Swift, Theos supports **Orion**, a Swift DSL for tweak development:
+Logos (`.x`/`.xm`) cannot parse `.swift` files. Two Swift frameworks target different workflows:
+
+### 1. Orion (Theos Swift DSL)
+
+[**Orion**](https://orion.theos.dev/) provides `ClassHook<Target>` for writing type-safe Swift tweaks directly in Theos:
 
 ```swift
 import Orion
@@ -39,14 +46,25 @@ class ViewControllerHook: ClassHook<UIViewController> {
 }
 ```
 
-### Bridging Header & Makefile Setup
 - Create `<TweakName>-Bridging-Header.h` to expose Objective-C headers to Swift.
 - In `Makefile`, list `.swift` files in `<TweakName>_FILES` and set `<TweakName>_SWIFTFLAGS = -swift-version 5`.
 - In `control`, include the Swift runtime dependency if targeting older iOS versions:
   `Depends: firmware (>= 12.2) | ${LIBSWIFT}` (iOS 12.2+ bundles the Swift ABI-stable runtime in `/usr/lib/swift/`).
 
+### 2. Jinx (`@convention(c)` Protocol Hooks)
+
+**Jinx** builds over ElleKit using protocol-based `Hook` / `HookGroup` structs with `@convention(c)` function pointers and `@_cdecl("jinx_entry")` entry points—see [Tutorial 13 Lesson 04](../tutorials/13-entitlement-gates-and-storekit/04-satella-anatomy-and-observer-indirection.md) for a complete dissection.
+
 ## Limitations & Gotchas
 
-- **ABI Stability & Struct Layouts**: Accessing pure Swift structs from Objective-C is not directly supported; bridge through `@objc` wrappers or inspect via `swift-demangle` + LLDB/Frida.
-- **Inlining**: Aggressive Swift compiler optimization (`-O`) may inline small functions completely, leaving no function prologue to hook.
+- **Inlining (`-O` / Whole-Module Optimization)**: Aggressive Swift optimization and `@inlinable` framework properties often inline small `Bool` getters directly into callers (`ldrb w8, [x0, #0x28]; and w0, w8, #1; ret`). Always verify with `otool -tV` whether callers `bl` to the getter symbol before hooking—see [Tutorial 13 Lesson 01](../tutorials/13-entitlement-gates-and-storekit/01-recon-and-gate-taxonomy.md).
+- **`@Published` & SwiftUI State**: Setting a `@Published` backing key via KVC (`setValue:forKey:`) does not emit `objectWillChange`; target the setter or wrapper.
+- **Async `static` properties**: Swift `async` entry points use `AsyncFunctionPointer` structs and are brittle to hook directly; prefer hooking the calling wrapper method.
 - **PAC on `arm64e`**: Function pointers in Swift vtables are PAC-signed on `arm64e`; always use ElleKit/libhooker APIs rather than manually overwriting raw function pointers.
+
+## Further Reading
+
+- [Tutorial 08: Swift Interoperability & Orion](../tutorials/08-swift-interoperability/README.md)
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md)
+- [Objective-C Runtime](objective-c-runtime.md)
+- [Runtime Instrumentation](runtime-instrumentation.md)
