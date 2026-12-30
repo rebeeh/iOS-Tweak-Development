@@ -15,25 +15,9 @@ Most iOS tweak tutorials online are fragmented, outdated (assuming legacy rootfu
 
 ## How Tweaks Work (Overview)
 
-See the source diagram in [tweak-loading-flow.mmd](diagrams/tweak-loading-flow.mmd).
+![How iOS Jailbreak Tweaks Load Into a Process](diagrams/tweak-loading-flow.png)
 
-```mermaid
-flowchart TD
-    A["Process Launch (SpringBoard or App)"] --> B["dyld Loads Binary & System Frameworks"]
-    B --> C["Tweak Injector Loaded (ElleKit / libhooker / Substitute / Substrate)"]
-    C --> D["Scan Tweak Directory"]
-    D --> E{"Rootless or Rootful?"}
-    E -->|Rootless| F["/var/jb/Library/MobileSubstrate/DynamicLibraries"]
-    E -->|Rootful| G["/Library/MobileSubstrate/DynamicLibraries"]
-    F --> H["Read .plist Filter Files"]
-    G --> H
-    H --> I{"Bundle ID / Executable / Class Match?"}
-    I -->|No| J["Skip Tweak for This Process"]
-    I -->|Yes| K["dlopen(Tweak.dylib)"]
-    K --> L["Execute %ctor / __attribute__((constructor))"]
-    L --> M["%init() Registers Hooks with Hooking Engine"]
-    M --> N["Target Methods / Functions Redirected"]
-```
+See [All Diagrams](diagrams/README.md).
 
 ---
 
@@ -145,7 +129,7 @@ ios-tweak-development/
 ├── tutorials/     # 13-module beginner-to-advanced curriculum
 ├── examples/      # 7 complete educational tweak projects
 ├── templates/     # 5 reusable starter templates (basic, rootless, rootful, prefs, modular)
-├── diagrams/      # Mermaid (.mmd) architecture diagrams
+├── diagrams/      # Architecture diagrams (.png)
 ├── resources/     # Verified official docs, repos, and tools
 └── .github/       # Issue/PR templates and CI validation workflow
 ```

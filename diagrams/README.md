@@ -2,14 +2,38 @@
 
 # Architecture Diagrams
 
-Mermaid (`.mmd`) diagram sources used across the documentation:
+Editorial `blueprint` diagrams (`Geist` + `Geist Mono`, `#f4f7fb` paper, `#1b4f9c` accent) used across the documentation and curriculum.
 
-| Diagram | Description | Referenced In |
+| Diagram | Image | Referenced In |
 | :--- | :--- | :--- |
-| [tweak-loading-flow.mmd](tweak-loading-flow.mmd) | Process launch, `dyld`, filter matching, `dlopen`, and `%ctor` | [Introduction](../docs/introduction.md) |
-| [theos-build-flow.mmd](theos-build-flow.mmd) | Logos preprocessing, Clang/Swift compilation, `ldid` signing, and `dpkg-deb` packaging | [Theos Architecture](../docs/theos-architecture.md) |
-| [hooking-architecture.mmd](hooking-architecture.mmd) | `MSHookMessageEx`, `MSHookFunction` (ElleKit), and `fishhook` | [Jailbreak Architecture](../docs/jailbreak-architecture.md), [Logos Fundamentals](../docs/logos-fundamentals.md) |
-| [project-structure.mmd](project-structure.mmd) | High-level modular and multi-process project scaling | [Advanced Project Organization](../docs/advanced-project-organization.md) |
+| **Project Structure** | [project-structure.png](project-structure.png) | [README](../README.md), [Advanced Project Organization](../docs/advanced-project-organization.md) |
+| **Tweak Loading Flow** | [tweak-loading-flow.png](tweak-loading-flow.png) | [README](../README.md), [Introduction](../docs/introduction.md) |
+| **Theos Build Flow** | [theos-build-flow.png](theos-build-flow.png) | [Theos Architecture](../docs/theos-architecture.md) |
+| **Hooking Architecture** | [hooking-architecture.png](hooking-architecture.png) | [Jailbreak Architecture](../docs/jailbreak-architecture.md), [Logos Fundamentals](../docs/logos-fundamentals.md) |
+| **Entitlement Gate Decision Tree** | [entitlement-gate-decision-tree.png](entitlement-gate-decision-tree.png) | [Tutorial 13 Overview](../tutorials/13-entitlement-gates-and-storekit/README.md) |
+| **StoreKit 2 Partial Flow** | [storekit2-partial-flow.png](storekit2-partial-flow.png) | [Tutorial 13 Lesson 06](../tutorials/13-entitlement-gates-and-storekit/06-capstone-lab-storekit2-server-pinning.md) |
+
+---
+
+## Visual Previews
+
+### Repository Layout
+![iOS Tweak Development Academy Layout](project-structure.png)
+
+### Tweak Loading Flow
+![How iOS Jailbreak Tweaks Load Into a Process](tweak-loading-flow.png)
+
+### Theos Build Flow
+![Theos Cross-Compilation and Packaging Flow](theos-build-flow.png)
+
+### Hooking Architecture
+![Objective-C and C/Swift Hooking Architecture](hooking-architecture.png)
+
+### Entitlement Gate Decision Tree
+![Entitlement Gate Decision Tree](entitlement-gate-decision-tree.png)
+
+### StoreKit 2 + Server Validation (Partial Result)
+![StoreKit 2 + Server Validation Partial Result Flow](storekit2-partial-flow.png)
 
 ---
 

@@ -2,7 +2,7 @@
 
 # Logos Fundamentals
 
-**Logos** is [Theos](theos-architecture.md)'s preprocessor (`$THEOS/bin/logos.pl`) that translates clean hooking directives in `.x` (Objective-C) and `.xm` (Objective-C++) files into standard Objective-C/C++ code calling `MSHookMessageEx` and `MSHookFunction` (see [hooking-architecture.mmd](../diagrams/hooking-architecture.mmd)).
+**Logos** is [Theos](theos-architecture.md)'s preprocessor (`$THEOS/bin/logos.pl`) that translates clean hooking directives in `.x` (Objective-C) and `.xm` (Objective-C++) files into standard Objective-C/C++ code calling `MSHookMessageEx` and `MSHookFunction` (see [Hooking Architecture](../diagrams/hooking-architecture.png)).
 
 ## Core Directives Reference
 

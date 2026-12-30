@@ -13,7 +13,7 @@ This guide documents the battle-tested patterns used by [Theos](theos-architectu
 
 ## The Three Scaling Tiers
 
-Diagram source: [project-structure.mmd](../diagrams/project-structure.mmd).
+See also the [Repository Layout Diagram](../diagrams/project-structure.png).
 
 ```mermaid
 flowchart TD

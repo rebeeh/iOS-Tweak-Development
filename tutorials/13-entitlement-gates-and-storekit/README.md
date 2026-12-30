@@ -21,6 +21,11 @@ By the end of this module, you will be able to:
 
 ## Entitlement Gate Decision Tree
 
+![Entitlement Gate Decision Tree](../../diagrams/entitlement-gate-decision-tree.png)
+
+<details>
+<summary>Mermaid source &amp; full storage breakdown</summary>
+
 ```mermaid
 flowchart TD
     A["Gate located"] --> B{"Client or server decides?"}
@@ -45,6 +50,8 @@ flowchart TD
     I -->|No| I1["Works while proxy active"]
     I -->|Yes| I2["Fails unless re-signed"]
 ```
+
+</details>
 
 ---
 

@@ -27,7 +27,7 @@ A **bootstrap** provides the Unix userland (`dpkg`, `apt`, `bash`/`zsh`, `coreut
 
 ## Tweak Injection & Hooking Frameworks
 
-See [hooking-architecture.mmd](../diagrams/hooking-architecture.mmd) for how these frameworks hook Objective-C and C/Swift functions.
+![Objective-C & C/Swift Hooking Architecture](../diagrams/hooking-architecture.png)
 
 | Framework | Creator | APIs Provided | Primary Jailbreaks | Status (2026) |
 | :--- | :--- | :--- | :--- | :--- |

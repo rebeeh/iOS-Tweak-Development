@@ -6,22 +6,7 @@
 
 ## Build Pipeline
 
-Diagram source: [theos-build-flow.mmd](../diagrams/theos-build-flow.mmd).
-
-```mermaid
-flowchart LR
-    A["Source Files (Tweak.x / .xm / .m / .swift)"] --> B["Logos Preprocessor (logos.pl)"]
-    B --> C["Generated .m / .mm Source"]
-    C --> D["Clang / Swiftc Cross-Compilation"]
-    E["iOS SDK ($THEOS/sdks)"] --> D
-    F["Makefile & THEOS_PACKAGE_SCHEME"] --> D
-    D --> G["Mach-O Dynamic Library (.dylib)"]
-    G --> H["ldid Ad-hoc Code Signing & Entitlements"]
-    H --> I["Staging Directory (.theos/_ or /var/jb prefix)"]
-    J["control & Filter .plist"] --> I
-    I --> K["dpkg-deb Packaging"]
-    K --> L["Output .deb Package"]
-```
+![Theos Cross-Compilation & Packaging Flow](../diagrams/theos-build-flow.png)
 
 ## Directory Layout of `$THEOS`
 

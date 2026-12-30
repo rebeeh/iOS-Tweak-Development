@@ -59,16 +59,7 @@ Observed indicators:
 
 ### Phase 3: Execution Flow & Test Matrix
 
-```mermaid
-flowchart TD
-    A["App GET /v1/entitlements"] --> B{"Proxy active?"}
-    B -->|Yes| C["Rewrite JWS payload (exp -> 2100)"]
-    C --> D["Client skips signature check, decodes pro"]
-    D --> E["UI unlocks temporarily"]
-    B -->|No| F["Client reads cached original JWS"]
-    F --> G["Signature valid, exp in past"]
-    G --> H["App re-locks"]
-```
+![StoreKit 2 + Server Validation (Partial Result)](../../diagrams/storekit2-partial-flow.png)
 
 | Test Case | Expected Result | Observed Outcome |
 | :--- | :--- | :--- |

@@ -13,25 +13,7 @@ Unlike standalone iOS apps distributed through the App Store or sideloading, twe
 
 ## How Tweaks Work at a High Level
 
-Diagram source: [tweak-loading-flow.mmd](../diagrams/tweak-loading-flow.mmd).
-
-```mermaid
-flowchart TD
-    A["Process Launch (SpringBoard or App)"] --> B["dyld Loads Binary & System Frameworks"]
-    B --> C["Tweak Injector Loaded (ElleKit / libhooker / Substitute / Substrate)"]
-    C --> D["Scan Tweak Directory"]
-    D --> E{"Rootless or Rootful?"}
-    E -->|Rootless| F["/var/jb/Library/MobileSubstrate/DynamicLibraries"]
-    E -->|Rootful| G["/Library/MobileSubstrate/DynamicLibraries"]
-    F --> H["Read .plist Filter Files"]
-    G --> H
-    H --> I{"Bundle ID / Executable / Class Match?"}
-    I -->|No| J["Skip Tweak for This Process"]
-    I -->|Yes| K["dlopen(Tweak.dylib)"]
-    K --> L["Execute %ctor / __attribute__((constructor))"]
-    L --> M["%init() Registers Hooks with Hooking Engine"]
-    M --> N["Target Methods / Functions Redirected"]
-```
+![How iOS Jailbreak Tweaks Load Into a Process](../diagrams/tweak-loading-flow.png)
 
 1. **Injection**: When a target process starts, the jailbreak's tweak injector (such as [ElleKit](jailbreak-architecture.md#tweak-injection--hooking-frameworks) on modern rootless jailbreaks) loads into the process.
 2. **Filtering**: The injector reads each tweak's companion [`.plist` filter file](packaging.md#2-target-filter-plist) (for example, `MyTweak.plist`) to decide whether the tweak should load into the current process based on bundle identifier, executable name, or loaded classes.
