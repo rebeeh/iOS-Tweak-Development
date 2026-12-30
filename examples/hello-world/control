@@ -1,0 +1,9 @@
+Package: com.academy.helloworld
+Name: HelloWorld
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Minimal educational Hello World tweak for iOS Tweak Development Academy.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

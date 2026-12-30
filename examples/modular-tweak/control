@@ -1,0 +1,9 @@
+Package: com.academy.modulartweak
+Name: ModularTweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Demonstrates a modular multi-file Theos tweak architecture.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

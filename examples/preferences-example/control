@@ -1,0 +1,9 @@
+Package: com.academy.prefsexample
+Name: PrefsExample
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Demonstrates a PreferenceLoader settings bundle with live Darwin notification reloads.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader

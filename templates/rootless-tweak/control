@@ -1,0 +1,9 @@
+Package: com.yourname.rootlesstweak
+Name: RootlessTweak
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Rootless-only tweak template (/var/jb).
+Maintainer: Your Name
+Author: Your Name
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

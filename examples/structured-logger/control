@@ -1,0 +1,9 @@
+Package: com.academy.structuredlogger
+Name: StructuredLogger
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Demonstrates structured os_log logging with subsystem and category filtering.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

@@ -1,0 +1,9 @@
+Package: com.yourname.modulartemplate
+Name: ModularTemplate
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Multi-file modular tweak template.
+Maintainer: Your Name
+Author: Your Name
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

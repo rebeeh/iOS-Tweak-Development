@@ -1,0 +1,9 @@
+Package: com.academy.classinspector
+Name: ClassInspector
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Educational Objective-C runtime class, method, property, and ivar inspector.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

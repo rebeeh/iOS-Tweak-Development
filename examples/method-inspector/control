@@ -1,0 +1,9 @@
+Package: com.academy.methodinspector
+Name: MethodInspector
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Inspects Objective-C method type encodings, return types, and argument metadata.
+Maintainer: iOS Tweak Development Academy
+Author: iOS Tweak Development Academy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

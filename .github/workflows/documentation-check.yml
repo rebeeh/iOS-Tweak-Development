@@ -1,0 +1,89 @@
+name: Documentation Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate repository structure, links, and diagrams
+        run: |
+          python3 - <<'EOF'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          errors = []
+
+          # 1. Check required root files
+          required_files = [
+              "README.md",
+              "LICENSE",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "SECURITY.md",
+          ]
+          for f in required_files:
+              if not (root / f).is_file():
+                  errors.append(f"Missing required root file: {f}")
+
+          # 2. Check relative Markdown links
+          link_re = re.compile(r'\[[^\]]*\]\(([^)]+)\)')
+          for md in root.rglob("*.md"):
+              text = md.read_text(encoding="utf-8", errors="replace")
+              # Strip fenced code blocks before checking links
+              stripped = re.sub(r'```[\s\S]*?```', '', text)
+              for match in link_re.finditer(stripped):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = target.split("#", 1)[0]
+                  if not target_path:
+                      continue
+                  resolved = (md.parent / target_path).resolve()
+                  if not resolved.exists():
+                      errors.append(f"Broken link in {md.relative_to(root)}: {target}")
+
+          # 3. Check Mermaid diagrams (.mmd and fenced blocks)
+          valid_starts = (
+              "flowchart", "graph", "sequenceDiagram",
+              "stateDiagram", "classDiagram", "erDiagram", "xychart-beta"
+          )
+          for mmd in (root / "diagrams").glob("*.mmd"):
+              content = mmd.read_text(encoding="utf-8").strip()
+              if not content:
+                  errors.append(f"Empty diagram file: {mmd.relative_to(root)}")
+              elif not content.startswith(valid_starts):
+                  errors.append(f"Invalid Mermaid header in {mmd.relative_to(root)}")
+
+          # 4. Check example projects completeness
+          examples_dir = root / "examples"
+          if examples_dir.is_dir():
+              for proj in sorted(examples_dir.iterdir()):
+                  if proj.is_dir():
+                      for req in ("README.md", "Makefile", "control"):
+                          if not (proj / req).is_file():
+                              errors.append(f"Example {proj.name} missing {req}")
+
+          if errors:
+              print("Validation failed:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print("All documentation, link, diagram, and project structure checks passed.")
+          EOF

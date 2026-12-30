@@ -1,0 +1,25 @@
+# Glossary of iOS Tweak Development Terms
+
+- **AMFI (Apple Mobile File Integrity)**: Kernel/userspace subsystem that enforces code signing and entitlements on iOS.
+- **`arm64` / `arm64e`**: 64-bit ARM architectures. `arm64e` (A12 and newer) adds Pointer Authentication Codes (PAC).
+- **Bootstrap**: Base Unix userland (`dpkg`, `apt`, `bash`, `coreutils`) installed by a jailbreak. **Procursus** is the modern standard.
+- **Bundle Identifier (`CFBundleIdentifier`)**: Unique reverse-DNS string identifying an app or bundle (e.g., `com.apple.mobilesafari`).
+- **`.deb`**: Debian package archive used by `dpkg`, Sileo, and Zebra to install tweaks.
+- **`.dylib`**: Dynamic library (Mach-O `MH_DYLIB`) loaded into a process at runtime.
+- **`dyld`**: Apple's dynamic linker responsible for loading executables and shared libraries.
+- **ElleKit**: Modern open-source tweak injector and hooking library for rootless iOS (used by Dopamine and palera1n).
+- **Entitlements**: XML key-value permissions embedded in a binary's code signature.
+- **`fishhook`**: Library for dynamically rebinding imported C symbols in Mach-O binaries.
+- **Frida**: Dynamic instrumentation toolkit for injecting JavaScript into live processes.
+- **`ldid`**: Link Identity Editor; applies ad-hoc code signatures and entitlements on jailbroken iOS/Linux/macOS.
+- **Logos**: Theos preprocessor (`logos.pl`) that converts `.x`/`.xm` hooking directives into Objective-C/C++ code.
+- **Mach-O**: Native executable/library binary format on macOS and iOS.
+- **Orion**: Swift DSL for writing jailbreak tweaks in pure Swift within Theos.
+- **PAC (Pointer Authentication Code)**: Cryptographic signature on pointers in `arm64e` to prevent control-flow hijacking.
+- **Preference Bundle**: Settings UI plugin loaded into the iOS Settings app via PreferenceLoader.
+- **Rootless**: Jailbreak architecture (iOS 15+) that keeps `/` sealed and places jailbreak files under `/var/jb`.
+- **Rootful**: Legacy jailbreak architecture that mounts `/` as read-write.
+- **Safe Mode**: Fallback state entered when `SpringBoard` crashes, temporarily disabling tweaks so the user can recover.
+- **Selector (`SEL`)**: Interned C-string identifier for an Objective-C method name.
+- **SpringBoard**: The iOS system process managing the home screen, lock screen, and app launching.
+- **Theos**: Cross-platform Makefile-based build suite for iOS tweaks and tools.

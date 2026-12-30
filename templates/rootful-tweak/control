@@ -1,0 +1,9 @@
+Package: com.yourname.rootfultweak
+Name: RootfulTweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Legacy rootful tweak template (/).
+Maintainer: Your Name
+Author: Your Name
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

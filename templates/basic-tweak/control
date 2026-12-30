@@ -1,0 +1,9 @@
+Package: com.yourname.mytweak
+Name: MyTweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Short description of your tweak.
+Maintainer: Your Name
+Author: Your Name
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
