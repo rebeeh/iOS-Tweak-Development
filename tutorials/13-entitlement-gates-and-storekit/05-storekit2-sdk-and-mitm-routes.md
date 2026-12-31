@@ -26,7 +26,7 @@ public enum VerificationResult<SignedType> {
 
 Each `Transaction` carries `expirationDate`, `productID`, `originalID`, `purchaseDate`, `isUpgraded`, and `signedData: Data` (an Apple-signed JWS).
 
-- `Transaction.currentEntitlements` is a `static` `AsyncSequence` whose Swift async entry point uses an `AsyncFunctionPointer` struct—brittle to hook directly with Jinx or `MSHookFunction`.
+- `Transaction.currentEntitlements` is a `static` `AsyncSequence` whose Swift async entry point uses an `AsyncFunctionPointer` struct, which is brittle to hook directly with Jinx or `MSHookFunction`.
 - `Transaction.expirationDate` (`_$s8StoreKit11TransactionV14expirationDate10Foundation0E0VSgvg`) uses an indirect return for `Optional<Date>` (16-byte payload).
 - **Practical target:** Hook the app's own wrapper (e.g., `isSubscribed() async -> Bool`) rather than StoreKit 2 internals.
 
@@ -42,7 +42,7 @@ Layered neutralisation:
 
 ### 3. MITM Route & Cache Poisoning
 
-Install and trust the proxy CA (`Settings > General > About > Certificate Trust Settings`). In `AutoRC`-style MITM rewrites (used in on-device proxies like `Egern`, `Quantumult X`, `Surge`, or `Loon`, as well as `mitmproxy`), intercepting `RevenueCat`'s `/v1/subscribers/{app_user_id}` and rewriting `subscriber.entitlements.premium` and `subscriber.subscriptions` grants local active status **while the proxy is active**. The same endpoints apply to `macOS` and Catalyst builds, though Universal Purchase apps reconcile against the Mac App Store receipt independently.
+Install and trust the proxy CA (`Settings > General > About > Certificate Trust Settings`). In `AutoRC`-style MITM rewrites (used in on-device proxies like `Egern`, `Quantumult X`, `Surge`, or `Loon`, as well as `mitmproxy`), intercepting `RevenueCat`'s `/v1/subscribers/{app_user_id}` and rewriting `subscriber.entitlements.premium` and `subscriber.subscriptions` grants local active status while the proxy is active. The same endpoints apply to `macOS` and Catalyst builds, though Universal Purchase apps reconcile against the Mac App Store receipt independently.
 
 To prevent `304 Not Modified` responses from reverting to a cached body, strip `ETag` and `If-None-Match` headers. Blocking `buy.itunes.apple.com` and `sandbox.itunes.apple.com` prevents StoreKit from reconciling simulated transactions. Note that apps can detect proxies via `CFNetworkCopySystemProxySettings` or `NWPathMonitor`.
 

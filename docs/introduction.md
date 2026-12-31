@@ -7,9 +7,9 @@
 
 ## What Is an iOS Jailbreak Tweak?
 
-An iOS jailbreak tweak is a **dynamic library (`.dylib`)** injected into existing iOS processes—such as `SpringBoard` (the home screen and system UI manager) or third-party applications—to observe, extend, or modify their runtime behavior without modifying the original on-disk app binary.
+An iOS jailbreak tweak is a dynamic library (`.dylib`) injected into existing iOS processes, such as `SpringBoard` (the home screen and system UI manager) or third-party applications, to observe, extend, or modify their runtime behavior without altering the on-disk app binary.
 
-Unlike standalone iOS apps distributed through the App Store or sideloading, tweaks operate inside the target process's address space. They use runtime mechanisms—primarily Objective-C message-dispatch hooking (`MSHookMessageEx`) and native C/Swift function hooking (`MSHookFunction`, [`fishhook`](runtime-instrumentation.md#4-c-function-rebinding-fishhook))—to intercept method calls, inspect arguments, alter return values, or add new UI elements.
+Unlike standalone iOS apps distributed through the App Store or sideloading, tweaks run inside the target process's address space. They rely on Objective-C message-dispatch hooking (`MSHookMessageEx`) and native C/Swift function hooking (`MSHookFunction`, [`fishhook`](runtime-instrumentation.md#4-c-function-rebinding-fishhook)) to intercept method calls, inspect arguments, alter return values, or add UI elements.
 
 ## How Tweaks Work at a High Level
 
@@ -32,19 +32,19 @@ Unlike standalone iOS apps distributed through the App Store or sideloading, twe
 | **Bootstrap** | [**Procursus**](jailbreak-architecture.md#bootstrap-architecture-procursus) | Telesphoreo / Bingner (Elucubratus) | Supplies `dpkg`, `apt`, core CLI utilities |
 | **Package Managers** | **Sileo**, **Zebra** | Cydia | Cydia is unmaintained for modern rootless setups |
 
-## Philosophy of This Academy
+## How This Curriculum Is Structured
 
-**Learn → Understand → Build → Test → Debug → Improve**
-
-- **Learn** the underlying [iOS](ios-architecture.md), Mach-O, [Objective-C](objective-c-runtime.md), and [Swift](swift-runtime.md) runtime architecture before writing hooks.
-- **Understand** why [rootless paths](rootful-vs-rootless.md), code signing, and entitlements behave the way they do.
-- **Build** real, [modular tweaks](advanced-project-organization.md) with clean Makefiles and target filters.
-- **Test** safely in controlled environments using [structured logging](../examples/structured-logger/README.md).
-- **Debug** crashes, hook conflicts, and injection failures with [`os_log`, LLDB, and Frida](debugging.md).
-- **Improve** your architecture for maintainability and iOS version resilience.
+1. **Runtime foundations**: Learn [iOS internals](ios-architecture.md), Mach-O layout, [Objective-C](objective-c-runtime.md), and [Swift](swift-runtime.md) dispatch before writing hooks.
+2. **Environment and paths**: Set up [Theos](development-environment.md) and handle [rootless `/var/jb` paths](rootful-vs-rootless.md), code signing, and entitlements.
+3. **Modular builds and logging**: Organize [larger tweaks](advanced-project-organization.md) with clean Makefiles, target filters, and [structured logging](../examples/structured-logger/README.md).
+4. **Debugging**: Trace hook conflicts, crashes, and injection failures with [`os_log`, LLDB, and Frida](debugging.md).
 
 ## Next Steps
 
-- Continue to [iOS Architecture](ios-architecture.md) and [Jailbreak Architecture](jailbreak-architecture.md).
+- Continue to [iOS Architecture](ios-architecture.md) and [Jailbreak Architecture](jailbreak-architecture.md) to see how Mach-O binaries, dyld, and tweak injection interact.
 - Compare [Rootful vs. Rootless](rootful-vs-rootless.md) before configuring your [Development Environment](development-environment.md).
-- Start hands-on lessons at [Tutorial 01: Getting Started](../tutorials/01-getting-started/README.md) or jump to [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md) once experienced.
+- Start hands-on lessons at [Tutorial 01: Getting Started](../tutorials/01-getting-started/README.md) or jump to [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md) if you already build tweaks.
+
+---
+
+← Previous: [Docs Hub](README.md) · Next: [iOS Architecture](ios-architecture.md) →

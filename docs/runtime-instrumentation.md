@@ -2,7 +2,7 @@
 
 # Runtime Instrumentation & Application Analysis
 
-Runtime instrumentation allows developers and researchers to observe how an application behaves while running—discovering classes, tracing method calls, and inspecting Mach-O structures in an authorized research environment.
+Runtime instrumentation lets developers and researchers observe an application while it runs: discovering classes, tracing method calls, and inspecting Mach-O structures in an authorized environment.
 
 ## 1. Static vs. Dynamic Analysis
 
@@ -36,7 +36,7 @@ nm -gU TargetApp | swift demangle
 
 ## 3. Frida on Rootless iOS
 
-Frida **16.1.5+** (verified through **17.x**) natively supports [rootless](rootful-vs-rootless.md) `/var/jb` paths (`/var/jb/usr/sbin/frida-server`).
+Frida 16.1.5+ (verified through 17.x) natively supports [rootless](rootful-vs-rootless.md) `/var/jb` paths (`/var/jb/usr/sbin/frida-server`).
 
 ### Quick Workflow
 1. Install `frida` on your host: `pip install frida-tools`
@@ -67,24 +67,28 @@ Frida **16.1.5+** (verified through **17.x**) natively supports [rootless](rootf
 
 **When to use `fishhook` vs. `MSHookFunction` (ElleKit):**
 - Use **[ElleKit](jailbreak-architecture.md) / `MSHookFunction`** for global inline hooking across all loaded images in a jailbroken process.
-- Use **`fishhook`** when you only want to rebind imported C symbols for a specific Mach-O image without inline instruction patching.
+- Use **`fishhook`** when you only want to rebind imported C symbols for a specific [Mach-O](ios-architecture.md) image without inline instruction patching.
 - **Limitation**: `fishhook` cannot hook `static` or unexported internal functions, and does not intercept calls made internally by other system frameworks unless those images are also rebound. On iOS 15+ with chained fixups, many binds are non-lazy, reducing `fishhook` coverage compared to `MSHookFunction`.
 
 ## 5. Application Security Mechanisms (Educational Overview)
 
-Modern apps often implement defensive mechanisms (RASP) for integrity and compliance:
+Modern apps often implement defensive mechanisms ([RASP](glossary.md)) for integrity and compliance:
 
 - **Jailbreak Detection**: Checking for `/var/jb`, `/Applications/Sileo.app`, `DYLD_INSERT_LIBRARIES`, or scanning `_dyld_get_image_name` and `stat()`.
 - **Anti-Debugging**: Calling `ptrace(PT_DENY_ATTACH, ...)` or checking `sysctl` `P_TRACED` flags.
-- **Code Signature & Integrity Checks**: Validating `LC_CODE_SIGNATURE` or Mach-O `__TEXT` checksums at runtime.
-- **DeviceCheck / App Attest & Remote Authorization**: Server-side cryptographic attestation and signed StoreKit 2 JWS validation—covered in [Tutorial 13 Lesson 07](../tutorials/13-entitlement-gates-and-storekit/07-limits-and-server-authoritative-design.md).
+- **Code Signature & Integrity Checks**: Validating `LC_CODE_SIGNATURE` or [Mach-O](ios-architecture.md) `__TEXT` checksums at runtime.
+- **DeviceCheck / App Attest & Remote Authorization**: Server-side cryptographic attestation and signed StoreKit 2 JWS validation ([Tutorial 13 Lesson 07](../tutorials/13-entitlement-gates-and-storekit/07-limits-and-server-authoritative-design.md)).
 
 > [!IMPORTANT]
 > Understanding these mechanisms helps researchers document app behavior and diagnose compatibility issues (such as why a debugging tool triggers a crash). Never use instrumentation to circumvent third-party authentication, payment, or subscription authorization systems; see [SECURITY.md](../SECURITY.md).
 
 ## Further Reading
 
-- [Tutorial 10: Debugging Tweaks with Logs, LLDB, and Frida](../tutorials/10-debugging/README.md)
-- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md)
-- [Debugging Guide](debugging.md)
-- [iOS Architecture](ios-architecture.md)
+- [Tutorial 10: Debugging Tweaks with Logs, LLDB, and Frida](../tutorials/10-debugging/README.md): capture live calls with Frida and attach LLDB over USB.
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md): trace entitlement and StoreKit calls end to end.
+- [Debugging Guide](debugging.md): inspect `.ips` crash reports and recover from Safe Mode.
+- [iOS Architecture](ios-architecture.md): review Mach-O symbol tables, `dyld` shared cache, and PAC internals.
+
+---
+
+← Previous: [Swift Runtime](swift-runtime.md) · [Docs Hub](README.md) · Next: [Debugging Guide](debugging.md) →

@@ -12,7 +12,7 @@ Objective-C is a dynamic, message-passing language powered by `libobjc.A.dylib`.
 - **Implementation (`IMP`)**: Function pointer `(id (*)(id, SEL, ...))` executed when a selector is dispatched.
 - **Method (`Method`)**: Opaque struct pairing a `SEL`, type encoding string, and `IMP`.
 
-## Essential Runtime APIs (`<objc/runtime.h>`)
+## Core Runtime APIs (`<objc/runtime.h>`)
 
 All functions below are part of Apple's standard `<objc/runtime.h>` (see [Apple's Objective-C Runtime Reference](https://developer.apple.com/documentation/objectivec/objective-c_runtime)):
 
@@ -78,7 +78,11 @@ Every Objective-C method encoding begins with the return type, followed by `@:` 
 
 ## Further Reading
 
-- [Tutorial 07: Runtime Inspection](../tutorials/07-runtime-inspection/README.md)
-- [Logos Fundamentals](logos-fundamentals.md)
-- [Swift Runtime](swift-runtime.md)
-- [Runtime Instrumentation](runtime-instrumentation.md)
+- [Tutorial 07: Runtime Inspection](../tutorials/07-runtime-inspection/README.md): inspect loaded classes, protocols, and selectors dynamically.
+- [Logos Fundamentals](logos-fundamentals.md): see how `%hook`, `%property`, and `%orig` map to runtime calls.
+- [Swift Runtime](swift-runtime.md): compare `objc_msgSend` dispatch against Swift vtable and witness-table dispatch.
+- [Runtime Instrumentation](runtime-instrumentation.md): hook C functions and unexported routines alongside Objective-C selectors.
+
+---
+
+← Previous: [Logos Fundamentals](logos-fundamentals.md) · [Docs Hub](README.md) · Next: [Swift Runtime](swift-runtime.md) →

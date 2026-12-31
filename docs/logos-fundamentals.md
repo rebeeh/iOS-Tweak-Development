@@ -72,13 +72,17 @@
 
 1. **Forgetting `%end`**: Every `%hook`, `%group`, and `%subclass` requires a matching `%end`.
 2. **Adding `%ctor` without `%init`**: If you define a custom `%ctor`, Logos disables automatic `%init()` generation. You **must** explicitly call `%init;` (or `%init(GroupName);`) inside `%ctor`, or none of your hooks will activate.
-3. **Class not loaded yet**: If a target class lives in a lazily loaded framework, `%c(SomeClass)` returns `nil` at `%ctor` time. Use `NSBundleDidLoadNotification` or `dlopen` callbacks before calling `%init`.
-4. **Infinite recursion with `%orig`**: Calling `%orig` inside a helper calling back into the same hooked selector loops infinitely—invoke the captured `IMP` directly if re-entry is required.
+3. **Class not loaded yet**: If a target class lives in a lazily loaded framework, `%c(SomeClass)` returns `nil` at `%ctor` time. Use `NSBundleDidLoadNotification` or [`dlopen`](ios-architecture.md) callbacks before calling `%init`.
+4. **Infinite recursion with `%orig`**: Calling `%orig` inside a helper that calls back into the same hooked selector loops infinitely; invoke the captured `IMP` directly if re-entry is required.
 
 ## Further Reading
 
-- [Tutorial 04: Logos Basics](../tutorials/04-logos-basics/README.md)
-- [Tutorial 06: Method Hooking](../tutorials/06-method-hooking/README.md)
-- [Objective-C Runtime](objective-c-runtime.md)
-- [Swift Runtime](swift-runtime.md)
-- [Advanced Project Organization](advanced-project-organization.md)
+- [Tutorial 04: Logos Basics](../tutorials/04-logos-basics/README.md): write your first `%hook` and `%orig` overrides.
+- [Tutorial 06: Method Hooking](../tutorials/06-method-hooking/README.md): inspect arguments, replace return values, and call original implementations safely.
+- [Objective-C Runtime](objective-c-runtime.md): understand selectors, IMPs, ivars, and associated objects underneath Logos output.
+- [Swift Runtime](swift-runtime.md): switch to Orion or Jinx when targeting pure Swift types.
+- [Advanced Project Organization](advanced-project-organization.md): split large `%group` blocks across multiple `.x` files.
+
+---
+
+← Previous: [Advanced Project Organization](advanced-project-organization.md) · [Docs Hub](README.md) · Next: [Objective-C Runtime](objective-c-runtime.md) →

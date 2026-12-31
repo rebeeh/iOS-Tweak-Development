@@ -85,7 +85,7 @@ make clean package install THEOS_PACKAGE_SCHEME=rootless
 3. Open the `.deb` in **Files.app** → Share → **Sileo** (or **Zebra**) and tap **Get / Install**.
 
 ### Option C: Direct `dpkg` via Terminal / SSH
-- **Rootless & Rootful (Procursus)**:
+- **Rootless & Rootful ([Procursus](jailbreak-architecture.md#bootstrap-architecture-procursus))**:
   ```bash
   sudo dpkg -i /path/to/package.deb
   # Restart SpringBoard (respring)
@@ -95,11 +95,22 @@ make clean package install THEOS_PACKAGE_SCHEME=rootless
 
 ## 4. Non-Jailbroken (Jailed) `.ipa` Packaging Overview
 
-On non-jailbroken devices (e.g., `TrollStore` / `TrollFools` or sideloading), tweaks are packaged directly inside `Payload/<App>.app/Frameworks/` via `insert_dylib` / `optool` and re-signed with `codesign` or `ldid`. Note that changing the Team ID breaks original `keychain-access-groups` and App Group entitlements unless preserved (as with `TrollFools`)—see [Tutorial 13 Lesson 04](../tutorials/13-entitlement-gates-and-storekit/04-satella-anatomy-and-observer-indirection.md#6-preference-gates--jailed-packaging).
+On non-jailbroken devices (`TrollStore` / `TrollFools` or sideloading), tweaks are packaged inside `Payload/<App>.app/Frameworks/` via `insert_dylib` or `optool` and re-signed with `codesign` or [`ldid`](development-environment.md#3-packaging--signing-tools). Changing the Team ID breaks original `keychain-access-groups` and App Group entitlements unless preserved, as `TrollFools` does ([Tutorial 13 Lesson 04](../tutorials/13-entitlement-gates-and-storekit/04-satella-anatomy-and-observer-indirection.md#6-preference-gates--jailed-packaging)).
+
+## Pre-Release Verification Checklist
+
+- [ ] Filter `.plist` narrows injection to exact target bundle IDs or executables (not broad wildcard bundles).
+- [ ] Built `.deb` uses `THEOS_PACKAGE_SCHEME=rootless` (`/var/jb/...`) for modern iOS 15+ devices.
+- [ ] `dpkg-deb -c packages/*.deb` confirms expected file permissions, install paths, and absence of stray host artifacts.
+- [ ] `FINALPACKAGE=1 make clean package` strips debug-only logs before distribution.
 
 ## Further Reading
 
-- [Tutorial 05: Targeting Applications](../tutorials/05-targeting-applications/README.md)
-- [Tutorial 11: Packaging & Installation](../tutorials/11-packaging-and-installation/README.md)
-- [Advanced Project Organization](advanced-project-organization.md)
-- [Troubleshooting Guide](troubleshooting.md)
+- [Tutorial 05: Targeting Applications](../tutorials/05-targeting-applications/README.md): write tight bundle and executable filter plists.
+- [Tutorial 11: Packaging & Installation](../tutorials/11-packaging-and-installation/README.md): inspect `.deb` control metadata and maintainer scripts.
+- [Advanced Project Organization](advanced-project-organization.md): package preference bundles alongside tweak binaries.
+- [Troubleshooting Guide](troubleshooting.md): resolve `dpkg` architecture mismatches and signing errors.
+
+---
+
+← Previous: [Debugging Guide](debugging.md) · [Docs Hub](README.md) · Next: [Troubleshooting Guide](troubleshooting.md) →

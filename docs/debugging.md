@@ -2,7 +2,7 @@
 
 # Debugging Tweaks: Logs, LLDB, and Crash Analysis
 
-Debugging tweaks effectively requires combining **unified logging (`os_log` / `HBLogDebug`)**, **interactive debugging (LLDB)**, and **crash report analysis**.
+Debugging tweaks relies on three sources: unified logging (`os_log` / `HBLogDebug`), interactive debugging (LLDB), and crash reports.
 
 ## 1. Logging with `HBLogDebug` and `os_log`
 
@@ -68,15 +68,29 @@ On [rootless](rootful-vs-rootless.md) iOS (Dopamine / `palera1n`), extract `debu
 - **Crash Logs Location**: `/var/mobile/Library/Logs/CrashReporter/` (`.ips` JSON format on iOS 15+).
 - **Common Exception Types**:
   - `EXC_BAD_ACCESS (SIGSEGV)`: Dereferencing a deallocated or `nil` pointer, or mismatched method signature in `%hook`.
-  - `EXC_CRASH (SIGABRT)`: Uncaught Objective-C exception (`NSInvalidArgumentException` — e.g., unrecognized selector or missing observer indirection).
-  - `EXC_BAD_ACCESS / PAC failure` on `arm64e`: Corrupt or unsigned function pointer; ensure you are using [ElleKit](jailbreak-architecture.md)/Theos `arm64e` builds.
+  - `EXC_CRASH (SIGABRT)`: Uncaught Objective-C exception (`NSInvalidArgumentException`, e.g., unrecognized selector or missing observer indirection).
+  - `EXC_BAD_ACCESS / PAC failure` on `arm64e` ([PAC](glossary.md)): Corrupt or unsigned function pointer; ensure you are using [ElleKit](jailbreak-architecture.md)/[Theos](theos-architecture.md) `arm64e` builds.
+
+<details>
+<summary>First-pass crash triage sequence before editing hooks</summary>
+
+1. Pull the newest `.ips` file from `/var/mobile/Library/Logs/CrashReporter/`.
+2. Check whether your `.dylib` appears on the crashing thread frame.
+3. Verify the target app's [filter `.plist`](packaging.md#2-target-filter-plist) matches only the intended bundle ID so `SpringBoard` does not load the tweak unexpectedly.
+4. Confirm the `.deb` targets `iphoneos-arm64` / `arm64e` for [rootless](rootful-vs-rootless.md) environments.
+
+</details>
 
 > [!CAUTION]
 > If a hook inside `SpringBoard` crashes repeatedly, ElleKit / SafeMode intercepts the crash and boots into **Safe Mode** (temporarily disabling tweaks) so you can open Sileo or Zebra and uninstall or fix the broken `.deb`. Always narrow your [filter `.plist`](packaging.md#2-target-filter-plist) to the exact bundle you intend to target.
 
 ## Further Reading
 
-- [Tutorial 10: Debugging Tweaks with Logs, LLDB, and Frida](../tutorials/10-debugging/README.md)
-- [Runtime Instrumentation](runtime-instrumentation.md)
-- [Troubleshooting Guide](troubleshooting.md)
-- [Structured Logger Example](../examples/structured-logger/README.md)
+- [Tutorial 10: Debugging Tweaks with Logs, LLDB, and Frida](../tutorials/10-debugging/README.md): trace hooks step-by-step with `os_log`, LLDB, and Frida.
+- [Runtime Instrumentation](runtime-instrumentation.md): inspect live arguments and return values without recompiling.
+- [Troubleshooting Guide](troubleshooting.md): fix SSH deployment failures, missing SDK headers, and build errors.
+- [Structured Logger Example](../examples/structured-logger/README.md): reusable `HBLogDebug` and `os_log` logging setup.
+
+---
+
+← Previous: [Runtime Instrumentation](runtime-instrumentation.md) · [Docs Hub](README.md) · Next: [Packaging & Distribution](packaging.md) →

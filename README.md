@@ -1,8 +1,8 @@
 # iOS Tweak Development Academy
 
-A comprehensive, practical, beginner-to-advanced open-source learning resource for **iOS jailbreak tweak development** and **runtime analysis** using **Theos**, **Logos**, **Objective-C**, **Swift (Orion & Jinx)**, **Frida**, and **LLDB**.
+Open-source learning material for iOS jailbreak tweak development and runtime analysis using Theos, Logos, Objective-C, Swift (Orion and Jinx), Frida, and LLDB.
 
-**Philosophy:** `Learn → Understand → Build → Test → Debug → Improve`
+Workflow: `Learn → Understand → Build → Test → Debug → Improve`
 
 > [!NOTE]
 > *Ecosystem & tooling research verified as of December 2026.* Example tweak projects in this repository were authored as educational references and were **not** compiled or executed on a physical device in the authoring environment; always verify builds with your local [Theos + iOS SDK toolchain](docs/development-environment.md).
@@ -11,7 +11,7 @@ A comprehensive, practical, beginner-to-advanced open-source learning resource f
 
 ## Why This Repository Exists
 
-Most iOS tweak tutorials online are fragmented, outdated (assuming legacy rootful `/Library` paths or Cydia Substrate on iOS 12–14), or skip the underlying runtime mechanics. This repository provides a structured, modern curriculum covering **rootless (`/var/jb`)** and **rootful** architectures, **ElleKit**, **Procursus**, **Sileo/Zebra**, and authorized runtime inspection across **iOS 15–26**.
+Many older iOS tweak guides assume legacy rootful paths (`/Library`) or Cydia Substrate on iOS 12–14 and skip runtime internals. These guides and tutorials cover rootless (`/var/jb`) and rootful builds, ElleKit, Procursus, Sileo/Zebra, and authorized runtime inspection on iOS 15–26.
 
 ## How Tweaks Work (Overview)
 
@@ -136,7 +136,7 @@ ios-tweak-development/
 
 ## Contributing & Security
 
-- Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a PR.
-- All security and runtime-inspection content is strictly for **authorized research, compatibility testing, and education** — see [SECURITY.md](SECURITY.md).
-- See [Curated Resources](resources/README.md) and [Architecture Diagrams](diagrams/README.md) for external references and visual diagrams.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before opening a PR.
+- Security and runtime-inspection material is strictly for authorized research, compatibility testing, and education ([SECURITY.md](SECURITY.md)).
+- Browse [Curated Resources](resources/README.md) and [Architecture Diagrams](diagrams/README.md) for external references and visual diagrams.
 - Licensed under the [MIT License](LICENSE).

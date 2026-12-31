@@ -5,7 +5,7 @@
 > [!NOTE]
 > *Research and ecosystem verification date: December 2026.*
 
-You can build iOS tweaks on **macOS**, **Linux**, **Windows (WSL2)**, or **directly on a jailbroken iOS device**. macOS with Xcode provides the most seamless Swift/iOS SDK experience, while Linux and WSL2 use a cross-compilation toolchain managed by [Theos](theos-architecture.md).
+You can build iOS tweaks on macOS, Linux, Windows (WSL2), or directly on a jailbroken iOS device. macOS with Xcode supports Swift and the iOS SDK natively, while Linux and WSL2 use a cross-compilation toolchain managed by [Theos](theos-architecture.md).
 
 ## Host Platform Comparison
 
@@ -21,7 +21,7 @@ You can build iOS tweaks on **macOS**, **Linux**, **Windows (WSL2)**, or **direc
 
 ## 1. Installing Theos
 
-Theos must always be installed and run as a **normal user** (never `root`).
+Install and run Theos as a normal user (never `root`).
 
 ### macOS
 1. Install **Xcode** from the App Store or Apple Developer Portal and accept the license (`sudo xcodebuild -license accept`).
@@ -72,8 +72,8 @@ ls $THEOS/sdks
 
 ## 3. Packaging & Signing Tools
 
-- **`ldid` (Link Identity Editor)**: Applies ad-hoc code signatures and XML entitlements to Mach-O binaries. Theos bundles or downloads `ldid` during setup.
-- **`dpkg-deb`**: Builds `.deb` Debian packages from the staged layout—see [Packaging](packaging.md). On macOS, installed via Homebrew (`brew install dpkg`) or bundled by Theos setup.
+- **`ldid` (Link Identity Editor)**: Applies ad-hoc code signatures and XML entitlements to [Mach-O](ios-architecture.md) binaries. Theos bundles or downloads `ldid` during setup.
+- **`dpkg-deb`**: Builds `.deb` Debian packages from the staged layout ([Packaging](packaging.md)). On macOS, installed via Homebrew (`brew install dpkg`) or bundled by Theos setup.
 - **`iproxy` (`libusbmuxd`)**: Forwards device SSH port `22` to localhost `2222` over USB for fast, reliable `make install` without Wi-Fi drops:
   ```bash
   iproxy 2222 22
@@ -94,9 +94,32 @@ ls $THEOS/sdks
 | **Frida** | `16.1.5+` (`17.x` verified) for native `/var/jb` rootless | Rootless & Rootful iOS | [frida.re](https://frida.re/) |
 | **LLDB** | Xcode LLDB + entitled `debugserver` | macOS host → iOS device | [Debugging Guide](debugging.md) |
 
+## Setup Readiness Checklist
+
+- [ ] `$THEOS` is exported in your shell profile (`~/.zshrc` or `~/.bashrc`).
+- [ ] At least one patched iOS SDK exists under `$THEOS/sdks/` (for example, `iPhoneOS16.5.sdk`).
+- [ ] `ldid` and `dpkg-deb` resolve on `$PATH` (or inside `$THEOS/toolchain`).
+- [ ] Device SSH access works over Wi-Fi or USB (`iproxy 2222 22`) for `make package install`.
+
+<details>
+<summary>Quick shell check for host toolchain variables</summary>
+
+```bash
+echo "THEOS=$THEOS"
+ls -1 "$THEOS/sdks"
+command -v ldid dpkg-deb iproxy
+```
+
+</details>
+
 ## Further Reading
 
-- [Tutorial 01: Getting Started](../tutorials/01-getting-started/README.md)
-- [Theos Architecture](theos-architecture.md)
-- [Development Tools Reference](../resources/development-tools.md)
-- [Troubleshooting Guide](troubleshooting.md)
+- [Tutorial 01: Getting Started](../tutorials/01-getting-started/README.md): walk through your first tweak build and install.
+- [Theos Architecture](theos-architecture.md): understand `$THEOS/makefiles`, SDKs, and stub libraries.
+- [Rootful vs. Rootless](rootful-vs-rootless.md): configure `THEOS_PACKAGE_SCHEME = rootless` for iOS 15+.
+- [Development Tools Reference](../resources/development-tools.md): installable utilities for static and runtime analysis.
+- [Troubleshooting Guide](troubleshooting.md): resolve SSH timeouts, missing SDKs, and signing errors.
+
+---
+
+← Previous: [Rootful vs. Rootless](rootful-vs-rootless.md) · [Docs Hub](README.md) · Next: [Theos Architecture](theos-architecture.md) →

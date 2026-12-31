@@ -93,7 +93,7 @@ strings -a Foo.app/Foo | grep -iE 'verifyReceipt|entitlement|appStoreReceiptURL'
 otool -tV -arch arm64 Foo.app/Foo | grep -A6 '_$s6FooApp9AppModelC5isProSbvg'
 ```
 
-If `otool -tV` shows `ldrb w8, [x0, #0x28]; and w0, w8, #1; ret` and callers branch to `_$s6FooApp9AppModelC5isProSbvg`, the getter is a real hookable symbol. If `nm` lists it but no `bl` targets it in `otool -tV`, it was inlined—move one abstraction level higher.
+If `otool -tV` shows `ldrb w8, [x0, #0x28]; and w0, w8, #1; ret` and callers branch to `_$s6FooApp9AppModelC5isProSbvg`, the getter is a real hookable symbol. If `nm` lists it but no `bl` targets it in `otool -tV`, it was inlined; move one abstraction level higher.
 
 ## Verify It Yourself
 
@@ -123,7 +123,7 @@ Using the five-question triage from the [Module 13 Overview](README.md), classif
 
 ## Troubleshooting
 
-- **`plutil -p` errors on `Info.plist`:** Check the glob path inside the `.ipa` with `unzip -l target.ipa`—some archives wrap bundles in a non-standard directory or contain nested `.appex` plugins.
+- **`plutil -p` errors on `Info.plist`:** Check the glob path inside the `.ipa` with `unzip -l target.ipa`; some archives wrap bundles in a non-standard directory or contain nested `.appex` plugins.
 - **`nm` prints almost nothing:** Release binaries strip local symbols; rely on `dsdump`, `__TEXT.__cstring`, and `__DATA.__objc_classlist` instead.
 
 ## Further Reading

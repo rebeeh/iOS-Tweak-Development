@@ -22,7 +22,7 @@ When triage confirms that an entitlement gate reads solely from on-device state 
 
 ### 2. `NSUserDefaults` and Plist Files
 
-Setting a key in `%ctor` works only if the app reads `NSUserDefaults` *after* your dylib loads. If the app reads inside `+load`, `%ctor` runs too late—hook `-[NSUserDefaults boolForKey:]` and `-[NSUserDefaults objectForKey:]` on the read side instead. Also note that apps may overwrite the plist on exit; `plutil -replace` can set the on-disk preference directly for testing.
+Setting a key in `%ctor` works only if the app reads `NSUserDefaults` after your dylib loads. If the app reads inside `+load`, `%ctor` runs too late; hook `-[NSUserDefaults boolForKey:]` and `-[NSUserDefaults objectForKey:]` on the read side instead. Apps may also overwrite the plist on exit, so `plutil -replace` can set the on-disk preference directly for testing.
 
 ### 3. Keychain (`SecItemCopyMatching`)
 
@@ -37,7 +37,7 @@ Shared containers (`/var/mobile/Containers/Shared/AppGroup/<UUID>/`) store trial
 
 ### 5. `@Published` Properties in SwiftUI
 
-`@Published var isPro` compiles to a `Published<Bool>` wrapper that notifies SwiftUI via `objectWillChange`. Forcing a getter alone does not trigger a view re-render, and `setValue:forKey:` writes the underlying storage *without* publishing. Call the app's own setter or swizzle the `Published` wrapper's `wrappedValue` setter.
+`@Published var isPro` compiles to a `Published<Bool>` wrapper that notifies SwiftUI via `objectWillChange`. Forcing a getter alone does not trigger a view re-render, and `setValue:forKey:` writes the underlying storage without publishing. Call the app's own setter or swizzle the `Published` wrapper's `wrappedValue` setter.
 
 ### 6. Expiry and Clock Comparisons
 

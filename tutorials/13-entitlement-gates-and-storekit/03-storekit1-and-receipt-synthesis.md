@@ -138,7 +138,7 @@ A 2019-era app checks `Bundle.main.appStoreReceiptURL`, verifies `bundle_id` aga
 ## Troubleshooting
 
 - **App crashes on `finishTransaction:`:** Your tweak is delivering a simulated `SKPaymentTransaction` without intercepting `addTransactionObserver:`. Implement observer indirection (Lesson 04).
-- **Receipt hook is completely ignored:** Check `otool -L` and `strings` for `Transaction.currentEntitlements`—the app has migrated to StoreKit 2 (Lesson 05).
+- **Receipt hook is completely ignored:** Check `otool -L` and `strings` for `Transaction.currentEntitlements`; the app has migrated to StoreKit 2 (Lesson 05).
 
 ## Further Reading
 

@@ -2,7 +2,7 @@
 
 # Troubleshooting Guide
 
-Common build, installation, and runtime problems in iOS tweak development—and how to fix them.
+Common build, installation, and runtime errors in iOS tweak development and how to fix them.
 
 ## Build & Theos Errors
 
@@ -35,9 +35,26 @@ Common build, installation, and runtime problems in iOS tweak development—and 
 | Hardcoded `/Library/...` file not found | Running on rootless (`/var/jb`) without `<rootless.h>` | Wrap paths with `ROOT_PATH()` / `ROOT_PATH_NS()` from `<rootless.h>` |
 | Device boots into Safe Mode | Unhandled exception or bad hook in `SpringBoard` | Inspect latest `.ips` crash log in `/var/mobile/Library/Logs/CrashReporter/` |
 
+> [!TIP]
+> Start every debugging pass by verifying the filter `.plist`, confirming `/var/jb` rootless staging paths, and checking crash logs under `/var/mobile/Library/Logs/CrashReporter/`.
+
+<details>
+<summary>Diagnostic checklist when a tweak loads cleanly but hooks never fire</summary>
+
+1. Confirm `THEOS_PACKAGE_SCHEME=rootless` matches your jailbreak ([Rootful vs. Rootless](rootful-vs-rootless.md)).
+2. Check that your filter `.plist` contains the exact `CFBundleIdentifier` or executable name ([Packaging](packaging.md#2-target-filter-plist)).
+3. If you added a custom `%ctor`, verify it calls `%init;` explicitly ([Logos Fundamentals](logos-fundamentals.md#common-pitfalls)).
+4. Confirm Swift getters were not inlined by checking caller disassembly ([Swift Runtime](swift-runtime.md#limitations--gotchas)).
+
+</details>
+
 ## Further Reading
 
-- [Debugging Guide](debugging.md)
-- [Development Environment](development-environment.md)
-- [Packaging & Distribution](packaging.md)
-- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md)
+- [Debugging Guide](debugging.md): read `.ips` crash reports, recover from Safe Mode, and attach LLDB.
+- [Development Environment](development-environment.md): verify `$THEOS`, SDKs, `ldid`, and USB `iproxy` setup.
+- [Packaging & Distribution](packaging.md): inspect `.deb` layouts, filter plists, and `dpkg` install steps.
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md): see worked examples for inlined getters and lazy frameworks.
+
+---
+
+← Previous: [Packaging & Distribution](packaging.md) · [Docs Hub](README.md) · Next: [Glossary](glossary.md) →

@@ -14,12 +14,12 @@
 
 In Lessons 02–04, pure client gates and StoreKit 1 local receipts yielded full offline unlocks. Modern applications combine four defenses:
 
-1. **TLS pinning** (`Alamofire` / `SecTrustEvaluateWithError`) to block casual proxy inspection.
-2. **Server-side entitlement endpoint** (`/v1/entitlements`) returning an Apple- or server-signed **JWS** (`x5c` certificate chain).
-3. **StoreKit 2** (`Transaction.currentEntitlements`) forwarded to the backend for verification.
-4. **`AppAttest`** (`DeviceCheck.framework`) issuing nonce-bound hardware assertions on sensitive API calls.
+1. TLS pinning (`Alamofire` / `SecTrustEvaluateWithError`) to block casual proxy inspection.
+2. A server-side entitlement endpoint (`/v1/entitlements`) returning an Apple- or server-signed JWS (`x5c` certificate chain).
+3. StoreKit 2 (`Transaction.currentEntitlements`) forwarded to the backend for verification.
+4. `AppAttest` (`DeviceCheck.framework`) issuing nonce-bound hardware assertions on sensitive API calls.
 
-This lab demonstrates what happens when you neutralise pinning and rewrite the JWS payload—and why the outcome is **partial by construction**.
+This lab shows what happens when you neutralise pinning and rewrite the JWS payload, and why the outcome is partial by construction.
 
 ## Worked Example
 

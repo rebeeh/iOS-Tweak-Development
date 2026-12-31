@@ -5,7 +5,7 @@
 > [!NOTE]
 > *Research and ecosystem verification date: December 2026.*
 
-Starting with iOS 15, Apple sealed the root system volume with **SSV (Signed System Volume)**. Modifying `/` breaks the cryptographic seal and prevents the device from booting. As a result, modern jailbreaks (Dopamine, `palera1n` rootless) use a **rootless** architecture.
+Starting with iOS 15, Apple sealed the root system volume with SSV (Signed System Volume). Modifying `/` breaks the cryptographic seal and prevents the device from booting, so Dopamine and `palera1n` use a rootless architecture under `/var/jb`.
 
 ## Side-by-Side Comparison
 
@@ -26,9 +26,9 @@ Starting with iOS 15, Apple sealed the root system volume with **SSV (Signed Sys
 When you set `THEOS_PACKAGE_SCHEME = rootless` in your `Makefile` (or pass it on the command line: `make package THEOS_PACKAGE_SCHEME=rootless`), [Theos](theos-architecture.md) automatically:
 
 1. Sets `THEOS_PACKAGE_INSTALL_PREFIX = /var/jb`, staging all packaged files under `/var/jb` inside the `.deb`.
-2. Sets the Debian architecture to `iphoneos-arm64` (standard for rootless Procursus packages).
+2. Sets the Debian architecture to `iphoneos-arm64` (standard for rootless [Procursus](jailbreak-architecture.md#bootstrap-architecture-procursus) packages).
 3. Searches `$THEOS/lib/iphone/rootless` for libraries and frameworks.
-4. Rewrites library install names to `@rpath` to comply with modern `dyld` and rootless requirements.
+4. Rewrites library install names to `@rpath` to comply with modern [`dyld`](ios-architecture.md) and rootless requirements.
 5. Exposes `<rootless.h>` macros (`ROOT_PATH`, `ROOT_PATH_NS`) for compile-time path translation.
 
 ## Supporting Both Environments in One `Makefile`
@@ -78,7 +78,11 @@ NSString *bundlePath = ROOT_PATH_NS(@"/Library/Application Support/MyTweak/Asset
 
 ## Further Reading
 
-- [Tutorial 03: Understanding Makefiles](../tutorials/03-understanding-makefiles/README.md)
-- [Jailbreak Architecture](jailbreak-architecture.md)
-- [Theos Architecture](theos-architecture.md)
-- [Packaging & Distribution](packaging.md)
+- [Tutorial 03: Understanding Makefiles](../tutorials/03-understanding-makefiles/README.md): configure `THEOS_PACKAGE_SCHEME = rootless` in your project `Makefile`.
+- [Jailbreak Architecture](jailbreak-architecture.md): how Procursus and ElleKit load rootless tweaks from `/var/jb`.
+- [Theos Architecture](theos-architecture.md): SDK search paths, headers, and build rules.
+- [Packaging & Distribution](packaging.md): verify staged `/var/jb` paths inside built `.deb` archives.
+
+---
+
+← Previous: [Jailbreak Architecture](jailbreak-architecture.md) · [Docs Hub](README.md) · Next: [Development Environment](development-environment.md) →

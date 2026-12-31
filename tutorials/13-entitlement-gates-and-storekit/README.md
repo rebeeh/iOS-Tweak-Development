@@ -73,7 +73,7 @@ flowchart TD
 
 Before writing any tweak code, answer these five questions in order and stop at the first "yes":
 
-1. Does `otool -L` show `DeviceCheck` or `AppAttest` **and** does the gate fail when you intercept the entitlement call? Expect a partial result at best (Lesson 07).
+1. Does `otool -L` show `DeviceCheck` or `AppAttest` and does the gate fail when you intercept the entitlement call? Expect a partial result at best (Lesson 07).
 2. Is the entitlement response body signed (JWS, CMS, or HMAC header)? The server or client verifier will reject unsigned edits; expect a partial result (Lessons 05–06).
 3. Does the app re-fetch entitlements on every foreground **and** on a timer? Patch both the cache and the reader/network path, or expect state reversion.
 4. Does the gate live behind `Task { await ... }` on a Swift `static` async property? Hooking the raw `AsyncFunctionPointer` is brittle; target the app's own wrapper method (Lesson 05).

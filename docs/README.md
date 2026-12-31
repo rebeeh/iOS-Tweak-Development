@@ -42,6 +42,16 @@ Structured technical guides covering iOS internals, jailbreak architecture, Theo
 | [Troubleshooting](troubleshooting.md) | Build, packaging, injection, rootless path, Swift/StoreKit, and PAC fixes |
 | [Glossary](glossary.md) | Cross-linked definitions of core iOS, Mach-O, StoreKit, and Theos terms |
 
+<details>
+<summary>Sequential reading order (15 guides)</summary>
+
+1. [Introduction](introduction.md) → [iOS Architecture](ios-architecture.md) → [Jailbreak Architecture](jailbreak-architecture.md) → [Rootful vs. Rootless](rootful-vs-rootless.md)
+2. [Development Environment](development-environment.md) → [Theos Architecture](theos-architecture.md) → [Advanced Project Organization](advanced-project-organization.md)
+3. [Logos Fundamentals](logos-fundamentals.md) → [Objective-C Runtime](objective-c-runtime.md) → [Swift Runtime](swift-runtime.md) → [Runtime Instrumentation](runtime-instrumentation.md)
+4. [Debugging](debugging.md) → [Packaging & Distribution](packaging.md) → [Troubleshooting](troubleshooting.md) → [Glossary](glossary.md)
+
+</details>
+
 ---
 
-**Related Sections:** [Tutorials Index](../tutorials/README.md) · [Example Projects](../examples/README.md) · [Architecture Diagrams](../diagrams/README.md) · [Curated Resources](../resources/README.md)
+**Start Here:** [Introduction →](introduction.md) · **Related Sections:** [Tutorials Index](../tutorials/README.md) · [Example Projects](../examples/README.md) · [Architecture Diagrams](../diagrams/README.md) · [Curated Resources](../resources/README.md)

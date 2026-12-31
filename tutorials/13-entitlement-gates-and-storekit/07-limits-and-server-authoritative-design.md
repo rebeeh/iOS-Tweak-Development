@@ -21,7 +21,7 @@ Client-side hooking only controls what happens inside the local process. Six mec
 3. **`DeviceCheck` (`DCDevice.current.generateToken`):** Generates a per-device, per-developer token. While caching a token can affect static "one free trial per device" checks if the server does not rotate challenges, it cannot mint entitlements on a server that verifies StoreKit transactions.
 4. **Per-transaction server deduplication:** A backend that records every `transactionId` / `originalTransactionId` against Apple's App Store Server API rejects synthetic UUIDs it has never seen.
 5. **`Transaction.currentEntitlements` JWS with server re-validation:** StoreKit 2 hands the app an Apple-signed JWS. You can decode it, but you cannot re-sign it without Apple's private key.
-6. **Signed API responses & server-rendered paywalls:** Responses signed with JWS, CMS, or HMAC—or hard paywalls rendered in a server-controlled web view with signed parameters—fail verification if modified in transit.
+6. **Signed API responses & server-rendered paywalls:** Responses signed with JWS, CMS, or HMAC, or hard paywalls rendered in a server-controlled web view with signed parameters, fail verification if modified in transit.
 
 ### 2. RASP and Anti-Tamper Overview
 

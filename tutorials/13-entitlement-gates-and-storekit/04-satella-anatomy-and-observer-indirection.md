@@ -71,7 +71,7 @@ Jinx hooks Objective-C selectors from Swift using `@convention(c)` function poin
 
 ### 4. Why `ObserverHook` Indirection Is Mandatory
 
-`SKPaymentQueue` maintains a single list of transaction observers. If a tweak registers its own observer alongside the app's observer, the app receives **duplicate** `updatedTransactions:` deliveries—causing double unlocks, alerts, or `NSInvalidArgumentException` when the app calls `finishTransaction:` on a transaction the real queue does not own.
+`SKPaymentQueue` maintains a single list of transaction observers. If a tweak registers its own observer alongside the app's observer, the app receives duplicate `updatedTransactions:` deliveries, causing double unlocks, alerts, or `NSInvalidArgumentException` when the app calls `finishTransaction:` on a transaction the real queue does not own.
 
 `ObserverHook` intercepts `SKPaymentQueue.add(_:)`:
 1. Appends the app's real `observer` to `SatellaObserver.observers`.
@@ -88,7 +88,7 @@ Jinx hooks Objective-C selectors from Swift using `@convention(c)` function poin
 
 `Satella` gates each subsystem via `com.paisseon.satella.plist`: `isPriceZero`, `isObserver`, `isSideloaded`, `isStealth`, and `isReceipt` (with the `moj3ve` fork adding a `SKPaymentQueueClient.bundleIdentifier` denylist).
 
-For non-jailbroken (jailed) injection, `patch-mac.sh` / `patch-linux.sh` unpack the `.ipa`, copy `SatellaJailed.dylib` into `Payload/Foo.app/Frameworks/`, run `insert_dylib @executable_path/Frameworks/SatellaJailed.dylib`, strip `LC_CODE_SIGNATURE` from nested Mach-Os, and re-sign ad-hoc. Tools such as `Azula` (macOS, with code-signature slicing), `Esign` (on-device `@executable_path` + `Frameworks`), `TrollFools` (in-place `TrollStore` injection via `ChOma`), and `LiveContainer` (containerised execution) follow the same injection model—see [Development Tools](../../resources/development-tools.md) and [Packaging](../../docs/packaging.md). Note that `LSEnvironment` + `DYLD_INSERT_LIBRARIES` requires `get-task-allow` (ignored on App Store-signed iOS 15+ builds unless re-signed) and `dyld` does not expand `@rpath` in that environment variable.
+For non-jailbroken (jailed) injection, `patch-mac.sh` and `patch-linux.sh` extract the `.ipa`, copy `SatellaJailed.dylib` into `Payload/Foo.app/Frameworks/`, run `insert_dylib @executable_path/Frameworks/SatellaJailed.dylib`, strip `LC_CODE_SIGNATURE` from nested Mach-Os, and re-sign ad-hoc. Tools such as `Azula` (macOS, with code-signature slicing), `Esign` (on-device `@executable_path` + `Frameworks`), `TrollFools` (in-place `TrollStore` injection via `ChOma`), and `LiveContainer` (containerised execution) follow the same injection model ([Development Tools](../../resources/development-tools.md) and [Packaging](../../docs/packaging.md)). Note that `LSEnvironment` + `DYLD_INSERT_LIBRARIES` requires `get-task-allow` (ignored on App Store-signed iOS 15+ builds unless re-signed), and `dyld` does not expand `@rpath` in that environment variable.
 
 | Capability / Limit | Jailbreak | `TrollStore` / `TrollFools` | Sideload (`Sideloadly` / `Azula` / `Esign`) | `LiveContainer` |
 | :--- | :--- | :--- | :--- | :--- |

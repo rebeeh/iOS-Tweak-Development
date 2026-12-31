@@ -5,9 +5,9 @@
 > [!NOTE]
 > *Research and ecosystem verification date: December 2026.*
 
-Small tweaks fit comfortably in a single `Tweak.x`. Once a project grows past a few hundred lines—or targets multiple processes (`SpringBoard` + an app + a Preferences bundle)—a single-file layout causes slow rebuilds, messy `@interface` duplication, and fragile `%group` initialization.
+Small tweaks fit cleanly in a single `Tweak.x`. Once a project grows past a few hundred lines or targets multiple processes (`SpringBoard`, an app, and a Preferences bundle), keeping everything in one file slows rebuilds, duplicates `@interface` declarations, and complicates `%group` initialization.
 
-This guide documents the battle-tested patterns used by [Theos](theos-architecture.md) (`theos.dev`) and production open-source tweaks (such as `Choicy`, `Crane`, and `SafariPlus`).
+This guide covers the project patterns used by [Theos](theos-architecture.md) (`theos.dev`) and multi-process open-source tweaks such as `Choicy`, `Crane`, and `SafariPlus`.
 
 ---
 
@@ -56,7 +56,7 @@ MyAdvancedTweak/
 
 ### Sharing `%group` and `%init` Across Multiple `.x` Files
 
-Logos processes each `.x` / `.xm` file as an independent translation unit—a `%group` defined in `DockModule.x` is **not** directly visible to `%init(...)` in `Tweak.x`.
+Logos processes each `.x` / `.xm` file as an independent translation unit, so a `%group` defined in `DockModule.x` is not directly visible to `%init(...)` in `Tweak.x`.
 
 **Recommended Pattern (Wrapper Functions):**
 1. Declare an initialization function in `Modules/DockModule.h`:
@@ -164,8 +164,12 @@ Inside `Preferences/Resources/` (or a custom resource bundle), add language fold
 
 ## Further Reading
 
-- [Tutorial 12: Organizing Advanced Tweaks](../tutorials/12-advanced-project-organization/README.md)
-- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md)
-- [Example 07: Modular Tweak](../examples/modular-tweak/README.md)
-- [Theos Architecture](theos-architecture.md)
-- [Packaging & Distribution](packaging.md)
+- [Tutorial 12: Organizing Advanced Tweaks](../tutorials/12-advanced-project-organization/README.md): build a multi-file tweak with aggregate subprojects and preferences.
+- [Tutorial 13: Entitlement Gates & StoreKit Analysis](../tutorials/13-entitlement-gates-and-storekit/README.md): apply multi-module hook organization to real entitlement and StoreKit targets.
+- [Example 07: Modular Tweak](../examples/modular-tweak/README.md): reference project structure for headers, hooks, and preference bundles.
+- [Theos Architecture](theos-architecture.md): how `SUBPROJECTS` and `common.mk` resolve build stages.
+- [Packaging & Distribution](packaging.md): bundle preference resources and filter plists inside one `.deb`.
+
+---
+
+← Previous: [Theos Architecture](theos-architecture.md) · [Docs Hub](README.md) · Next: [Logos Fundamentals](logos-fundamentals.md) →
