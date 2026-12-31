@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › **Module 13: Entitlement Gates & StoreKit Analysis**
+
 # Tutorial 13: Entitlement Gates & StoreKit Analysis
 
 **Estimated time:** 4.5 hours (7 lessons + capstone lab)  
@@ -86,10 +88,13 @@ Before writing any tweak code, answer these five questions in order and stop at 
 
 ## Reference Guides & Tools
 
-- [Glossary](../../docs/glossary.md) — Definitions for `App Attest`, `FairPlay`, `Jinx`, `JWS`, `RASP`, `StoreKit 1 / StoreKit 2`, and `TXM`
-- [Development & Inspection Tools](../../resources/development-tools.md) — `Jinx`, `insert_dylib`, `optool`, `TrollStore`, `TrollFools`, `LiveContainer`, `frida-ios-dump`, `bagbak`, `objection`, `mitmproxy`, `Egern`, and `SSL Kill Switch 3`
-- [iOS Architecture](../../docs/ios-architecture.md) — Mach-O, code signing, entitlements, and sandbox boundaries
-- [Swift Runtime](../../docs/swift-runtime.md) — Swift dispatch, mangling, and Orion
-- [Runtime Instrumentation](../../docs/runtime-instrumentation.md) — Frida, `fishhook`, and security mechanisms
-- [Packaging](../../docs/packaging.md) — Filter `.plist` files and `.deb` packaging
-- [Previous Module: Tutorial 12 — Advanced Project Organization](../12-advanced-project-organization/README.md)
+- [Glossary](../../docs/glossary.md): definitions for `App Attest`, `FairPlay`, `Jinx`, `JWS`, `RASP`, `StoreKit 1 / StoreKit 2`, and `TXM`.
+- [Development & Inspection Tools](../../resources/development-tools.md): `Jinx`, `insert_dylib`, `optool`, `TrollStore`, `TrollFools`, `LiveContainer`, `frida-ios-dump`, `bagbak`, `objection`, `mitmproxy`, `Egern`, and `SSL Kill Switch 3`.
+- [iOS Architecture](../../docs/ios-architecture.md): Mach-O, code signing, entitlements, and sandbox boundaries.
+- [Swift Runtime](../../docs/swift-runtime.md): Swift dispatch, mangling, and Orion.
+- [Runtime Instrumentation](../../docs/runtime-instrumentation.md): Frida, `fishhook`, and security mechanisms.
+- [Packaging](../../docs/packaging.md): filter `.plist` files and `.deb` packaging.
+
+---
+
+← Previous: [Tutorial 12: Advanced Project Organization](../12-advanced-project-organization/README.md) · [Tutorials Index](../README.md) · Next: [Lesson 01: Gate Recon & Triage](01-recon-and-gate-taxonomy.md) →

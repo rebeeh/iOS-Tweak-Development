@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 06**
+
 # Lesson 06: Capstone Lab — StoreKit 2 + Server Validation + Pinning (Partial Result)
 
 ## Objective
@@ -107,7 +109,11 @@ During the lab above, the UI unlocked while the proxy was active, but re-locked 
 
 ## Further Reading
 
-- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md)
-- [Module 13 Overview](README.md)
-- [Runtime Instrumentation](../../docs/runtime-instrumentation.md)
-- [Glossary](../../docs/glossary.md)
+- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md): examine server-side ledgers, `AppAttest` challenges, and RASP hardening.
+- [Module 13 Overview](README.md): return to the module map and decision tree.
+- [Runtime Instrumentation](../../docs/runtime-instrumentation.md): trace TLS pinning and `DeviceCheck` calls at runtime.
+- [Glossary](../../docs/glossary.md): definitions for `JWS`, `App Attest`, and `RASP`.
+
+---
+
+← Previous: [Lesson 05: StoreKit 2 & SDKs](05-storekit2-sdk-and-mitm-routes.md) · [Module 13 Overview](README.md) · Next: [Lesson 07: Limits & Server Design](07-limits-and-server-authoritative-design.md) →

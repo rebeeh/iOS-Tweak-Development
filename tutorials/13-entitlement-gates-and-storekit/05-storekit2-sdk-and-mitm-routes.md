@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 05**
+
 # Lesson 05: StoreKit 2, SDKs, and Network Interception
 
 ## Objective
@@ -140,8 +142,12 @@ An app uses `RevenueCat` (`Purchases.framework`). You hook `-[RCEntitlementInfo 
 
 ## Further Reading
 
-- [Lesson 06: Capstone Lab — StoreKit 2 + Server Validation + Pinning](06-capstone-lab-storekit2-server-pinning.md)
-- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md)
-- [Debugging Guide](../../docs/debugging.md)
-- [Runtime Instrumentation](../../docs/runtime-instrumentation.md)
-- [Development Tools](../../resources/development-tools.md)
+- [Lesson 06: Capstone Lab — StoreKit 2 + Server Validation + Pinning](06-capstone-lab-storekit2-server-pinning.md): walk through a hybrid StoreKit 2 + server + `AppAttest` case.
+- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md): see why signed responses and hardware nonces hold off client overrides.
+- [Debugging Guide](../../docs/debugging.md): inspect live traffic, logs, and `.ips` crash reports.
+- [Runtime Instrumentation](../../docs/runtime-instrumentation.md): hook SSL/TLS validation routines with Frida and ElleKit.
+- [Development Tools](../../resources/development-tools.md): `mitmproxy`, `Egern`, `objection`, and `SSL Kill Switch 3`.
+
+---
+
+← Previous: [Lesson 04: Satella Anatomy](04-satella-anatomy-and-observer-indirection.md) · [Module 13 Overview](README.md) · Next: [Lesson 06: Capstone Lab](06-capstone-lab-storekit2-server-pinning.md) →

@@ -1,9 +1,11 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 02**
+
 # Lesson 02: Local State Entitlement Overrides
 
 ## Objective
 
 - Override local entitlement checks across Objective-C/Swift boolean getters, `NSUserDefaults`/plist files, Keychain items, App Group containers, `@Published` SwiftUI properties, and wall/monotonic clock comparisons.
-- Avoid common failure modes: constructor ordering traps, Keychain ACL mismatches after re-signing, `@Published` silent writes, and `Swift.Date` bypassing `NSDate`.
+- Avoid common failure modes: constructor ordering traps, Keychain ACL mismatches after re-signing, `@Published` silent writes, and `Swift.Date` reading CoreFoundation time instead of calling `NSDate`.
 
 ## Prerequisites
 
@@ -171,5 +173,10 @@ static OSStatus my_copy(CFDictionaryRef query, CFTypeRef *out) {
 
 ## Further Reading
 
-- [Lesson 03: StoreKit 1 & Receipt Synthesis](03-storekit1-and-receipt-synthesis.md)
-- [Objective-C Runtime](../../docs/objective-c-runtime.md)
+- [Lesson 03: StoreKit 1 & Receipt Synthesis](03-storekit1-and-receipt-synthesis.md): instrument `SKPaymentQueue`, transactions, and local ASN.1/DER receipts.
+- [Objective-C Runtime](../../docs/objective-c-runtime.md): `class_getInstanceMethod`, `objc_msgSend`, and selector lookup rules.
+- [Swift Runtime](../../docs/swift-runtime.md): handling inlined Swift getters and `@Published` wrappers.
+
+---
+
+← Previous: [Lesson 01: Gate Recon](01-recon-and-gate-taxonomy.md) · [Module 13 Overview](README.md) · Next: [Lesson 03: StoreKit 1](03-storekit1-and-receipt-synthesis.md) →

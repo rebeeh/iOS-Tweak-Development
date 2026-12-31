@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 07**
+
 # Lesson 07: Limits & Server-Authoritative Design
 
 ## Objective
@@ -89,12 +91,16 @@ No, it will fail. `DCAppAttestService.generateAssertion` signs the `clientDataHa
 
 ## Troubleshooting
 
-- **Confusing UI unlock with full entitlement:** Always verify whether gated features fetch protected data from a backend; if the server returns HTTP `401`/`403` despite an unlocked UI, the gate is server-authoritative.
+- **Confusing UI unlock with full entitlement:** Always verify whether gated capabilities fetch protected data from a backend; if the server returns HTTP `401`/`403` despite an unlocked UI, the gate is server-authoritative.
 
 ## Further Reading
 
-- [Module 13 Overview](README.md)
-- [Tutorials Index](../README.md)
-- [iOS Architecture](../../docs/ios-architecture.md)
-- [Runtime Instrumentation](../../docs/runtime-instrumentation.md)
-- [Glossary](../../docs/glossary.md)
+- [Module 13 Overview](README.md): review the five-question triage flowchart and module index.
+- [Tutorials Index](../README.md): browse the full 13-module curriculum.
+- [iOS Architecture](../../docs/ios-architecture.md): kernel enforcement, TXM, and code-signing limits.
+- [Runtime Instrumentation](../../docs/runtime-instrumentation.md): overview of RASP checks and dynamic analysis boundaries.
+- [Glossary](../../docs/glossary.md): definitions for `App Attest`, `JWS`, and `RASP`.
+
+---
+
+← Previous: [Lesson 06: Capstone Lab](06-capstone-lab-storekit2-server-pinning.md) · [Module 13 Overview](README.md) · [Tutorials Index](../README.md) →

@@ -1,8 +1,10 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 01**
+
 # Lesson 01: Gate Recon, Binary Layout, and Triage
 
 ## Objective
 
-- Inspect an `.ipa` bundle and Mach-O binary (`arm64` vs. `arm64e`, FairPlay encryption, entitlements, and linked frameworks) without unpacking unnecessarily.
+- Inspect an `.ipa` bundle and Mach-O binary (`arm64` vs. `arm64e`, FairPlay encryption, entitlements, and linked frameworks) without extracting the archive first.
 - Determine whether a Swift `Bool` entitlement getter is a real hookable symbol or has been inlined by whole-module optimization.
 - Classify an entitlement gate using the 12-class taxonomy and five-question triage before writing any hook.
 
@@ -78,7 +80,7 @@ Key ABI consequences:
 Run a non-destructive recon pass on a decrypted `Foo.app/Foo` binary to locate candidate gates and check whether `isPro` is inlined:
 
 ```bash
-# 1. Inspect IPA contents and Info.plist without unpacking
+# 1. Inspect IPA contents and Info.plist without extracting the archive
 unzip -l target.ipa | head -50
 plutil -p <(unzip -p target.ipa 'Payload/*.app/Info.plist') | head -80
 
@@ -128,9 +130,13 @@ Using the five-question triage from the [Module 13 Overview](README.md), classif
 
 ## Further Reading
 
-- [Lesson 02: Local State Entitlement Overrides](02-local-state-entitlement-overrides.md)
-- [iOS Architecture](../../docs/ios-architecture.md)
-- [Swift Runtime](../../docs/swift-runtime.md)
-- [Runtime Instrumentation](../../docs/runtime-instrumentation.md)
-- [Development Tools](../../resources/development-tools.md)
-- [Glossary](../../docs/glossary.md)
+- [Lesson 02: Local State Entitlement Overrides](02-local-state-entitlement-overrides.md): hook Swift `Bool` getters, byte offsets, `NSUserDefaults`, and Keychain lookups.
+- [iOS Architecture](../../docs/ios-architecture.md): Mach-O segments, TXM memory protections, and sandbox boundaries.
+- [Swift Runtime](../../docs/swift-runtime.md): why whole-module optimization inlines small getters.
+- [Runtime Instrumentation](../../docs/runtime-instrumentation.md): dynamic inspection with Frida and `fishhook`.
+- [Development Tools](../../resources/development-tools.md): installable static and runtime analysis tools.
+- [Glossary](../../docs/glossary.md): definitions for FairPlay, PAC, TXM, and entitlements.
+
+---
+
+← Previous: [Module 13 Overview](README.md) · Next: [Lesson 02: Local State Entitlement Overrides](02-local-state-entitlement-overrides.md) →

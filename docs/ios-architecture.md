@@ -29,11 +29,11 @@ Every iOS app, framework, and tweak `.dylib` is a **Mach-O** (Mach Object) binar
 | `LC_ENCRYPTION_INFO_64` | [FairPlay](glossary.md) encryption (`cryptid = 1`) | Kernel decrypts pages at runtime; static inspection requires runtime dumping |
 
 > [!TIP]
-> On **A17+ / iOS 17+ with TXM**, `__TEXT` pages are hardware-signed and `mprotect(PROT_WRITE)` alone can fault. In-memory code patching requires `vm_protect(..., VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)` to create a private copy-on-write page—see [Tutorial 13 Lesson 01](../tutorials/13-entitlement-gates-and-storekit/01-recon-and-gate-taxonomy.md) and [Lesson 02](../tutorials/13-entitlement-gates-and-storekit/02-local-state-entitlement-overrides.md).
+> On **A17+ / iOS 17+ with TXM**, `__TEXT` pages are hardware-signed and `mprotect(PROT_WRITE)` alone can fault. In-memory code patching requires `vm_protect(..., VM_PROT_READ | VM_PROT_WRITE | VM_PROT_COPY)` to create a private copy-on-write page; see [Tutorial 13 Lesson 01](../tutorials/13-entitlement-gates-and-storekit/01-recon-and-gate-taxonomy.md) and [Lesson 02](../tutorials/13-entitlement-gates-and-storekit/02-local-state-entitlement-overrides.md).
 
 ## Code Signing, Entitlements, and the Sandbox
 
-- **Code Signing**: iOS requires every executable and `.dylib` mapped into a process to carry a valid code signature. On jailbroken devices, ad-hoc signing via [`ldid`](development-environment.md#3-packaging--signing-tools) (or `codesign`) satisfies the kernel and AMFI (Apple Mobile File Integrity) patches provided by the jailbreak.
+- **Code Signing**: iOS requires every executable and `.dylib` mapped into a process to carry a valid code signature. On jailbroken devices, ad-hoc signing via [`ldid`](development-environment.md#3-packaging--signing-tools) (or `codesign`) satisfies the kernel and [AMFI](glossary.md) (Apple Mobile File Integrity) patches provided by the jailbreak.
 - **Entitlements**: Key-value XML plists embedded in a binary's code signature (`com.apple.security.app-sandbox`, `task_for_pid-allow`, `platform-application`, `com.apple.security.application-groups`, `keychain-access-groups`).
 - **Sandbox**: Third-party App Store apps run inside a strict container (`/var/mobile/Containers/Data/Application/<UUID>/`) and cannot read or write arbitrary system paths. A tweak loaded into a sandboxed app inherits that app's sandbox restrictions.
 

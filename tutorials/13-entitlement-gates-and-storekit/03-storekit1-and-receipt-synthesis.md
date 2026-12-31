@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 03**
+
 # Lesson 03: StoreKit 1 & Receipt Synthesis
 
 ## Objective
@@ -142,5 +144,9 @@ A 2019-era app checks `Bundle.main.appStoreReceiptURL`, verifies `bundle_id` aga
 
 ## Further Reading
 
-- [Lesson 04: Entitlement Tool Anatomy: Satella](04-satella-anatomy-and-observer-indirection.md)
-- [Lesson 05: StoreKit 2, SDKs, and Network Interception](05-storekit2-sdk-and-mitm-routes.md)
+- [Lesson 04: Entitlement Tool Anatomy: Satella](04-satella-anatomy-and-observer-indirection.md): Swift Jinx hooks and mandatory `SatellaObserver` indirection.
+- [Lesson 05: StoreKit 2, SDKs, and Network Interception](05-storekit2-sdk-and-mitm-routes.md): `VerificationResult` JWS handling and TLS pinning neutralisation.
+
+---
+
+← Previous: [Lesson 02: Local State Overrides](02-local-state-entitlement-overrides.md) · [Module 13 Overview](README.md) · Next: [Lesson 04: Satella Anatomy](04-satella-anatomy-and-observer-indirection.md) →

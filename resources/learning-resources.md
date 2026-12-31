@@ -12,5 +12,9 @@
 
 ## External Community Resources
 - **r/jailbreakdevelopers**: Community Q&A for tweak development.
-- **Theos Discord / Wiki**: [https://theos.dev/](https://theos.dev/) — Active troubleshooting and SDK updates.
-- **OWASP Mobile Application Security (MASVS / MASTG)**: [https://mas.owasp.org/](https://mas.owasp.org/) — Authorized mobile security testing methodologies, Frida/LLDB workflows, and iOS internals.
+- **Theos Discord / Wiki**: [https://theos.dev/](https://theos.dev/): active troubleshooting and SDK updates.
+- **OWASP Mobile Application Security (MASVS / MASTG)**: [https://mas.owasp.org/](https://mas.owasp.org/): authorized mobile security testing methodologies, Frida/LLDB workflows, and iOS internals.
+
+---
+
+← Previous: [Development Tools](development-tools.md) · [Resources Hub](README.md) · [Tutorials Index](../tutorials/README.md) →

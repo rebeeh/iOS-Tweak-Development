@@ -1,3 +1,5 @@
+[Home](../../README.md) › [Tutorials](../README.md) › [Module 13](README.md) › **Lesson 04**
+
 # Lesson 04: Entitlement Tool Anatomy — Satella
 
 ## Objective
@@ -178,8 +180,12 @@ An app using StoreKit 1 checks `transaction.transactionIdentifier` twice during 
 
 ## Further Reading
 
-- [Lesson 05: StoreKit 2, SDKs, and Network Interception](05-storekit2-sdk-and-mitm-routes.md)
-- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md)
-- [Packaging](../../docs/packaging.md)
-- [Development Tools](../../resources/development-tools.md)
-- [Glossary](../../docs/glossary.md)
+- [Lesson 05: StoreKit 2, SDKs, and Network Interception](05-storekit2-sdk-and-mitm-routes.md): handle StoreKit 2 JWS checks and third-party SDKs.
+- [Lesson 07: Limits & Server-Authoritative Design](07-limits-and-server-authoritative-design.md): architectural boundaries client tweaks cannot overcome.
+- [Packaging](../../docs/packaging.md): filter plists, rootless `.deb` layouts, and jailed `.ipa` re-signing.
+- [Development Tools](../../resources/development-tools.md): `Jinx`, `insert_dylib`, `optool`, and `TrollFools` notes.
+- [Glossary](../../docs/glossary.md): definitions for `Jinx`, `PAC`, and `ldid`.
+
+---
+
+← Previous: [Lesson 03: StoreKit 1](03-storekit1-and-receipt-synthesis.md) · [Module 13 Overview](README.md) · Next: [Lesson 05: StoreKit 2 & SDKs](05-storekit2-sdk-and-mitm-routes.md) →

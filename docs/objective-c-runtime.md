@@ -18,15 +18,15 @@ All functions below are part of Apple's standard `<objc/runtime.h>` (see [Apple'
 
 | Function | Signature / Purpose | Memory Rule |
 | :--- | :--- | :--- |
-| `objc_getClass` | `Class objc_getClass(const char *name)` — Look up a class by C-string name | Returns `Nil` if not loaded |
-| `objc_getMetaClass` | `id objc_getMetaClass(const char *name)` — Look up a class's metaclass (for `+` methods) | Returns `nil` if not loaded |
-| `class_copyMethodList` | `Method *class_copyMethodList(Class cls, unsigned int *outCount)` — Enumerate instance methods | Caller **must `free()`** the returned array |
-| `class_copyPropertyList` | `objc_property_t *class_copyPropertyList(Class cls, unsigned int *outCount)` — Enumerate properties | Caller **must `free()`** the returned array |
-| `class_copyIvarList` | `Ivar *class_copyIvarList(Class cls, unsigned int *outCount)` — Enumerate instance variables | Caller **must `free()`** the returned array |
-| `method_getName` | `SEL method_getName(Method m)` — Get selector from a `Method` | Do not free |
-| `method_getTypeEncoding` | `const char *method_getTypeEncoding(Method m)` — Get Objective-C type encoding string | Do not free |
-| `sel_registerName` | `SEL sel_registerName(const char *str)` — Register/lookup a `SEL` by C-string | Do not free |
-| `sel_getName` | `const char *sel_getName(SEL sel)` — Convert `SEL` back to C-string | Do not free |
+| `objc_getClass` | `Class objc_getClass(const char *name)`: Look up a class by C-string name | Returns `Nil` if not loaded |
+| `objc_getMetaClass` | `id objc_getMetaClass(const char *name)`: Look up a class's metaclass (for `+` methods) | Returns `nil` if not loaded |
+| `class_copyMethodList` | `Method *class_copyMethodList(Class cls, unsigned int *outCount)`: Enumerate instance methods | Caller **must `free()`** the returned array |
+| `class_copyPropertyList` | `objc_property_t *class_copyPropertyList(Class cls, unsigned int *outCount)`: Enumerate properties | Caller **must `free()`** the returned array |
+| `class_copyIvarList` | `Ivar *class_copyIvarList(Class cls, unsigned int *outCount)`: Enumerate instance variables | Caller **must `free()`** the returned array |
+| `method_getName` | `SEL method_getName(Method m)`: Get selector from a `Method` | Do not free |
+| `method_getTypeEncoding` | `const char *method_getTypeEncoding(Method m)`: Get Objective-C type encoding string | Do not free |
+| `sel_registerName` | `SEL sel_registerName(const char *str)`: Register/lookup a `SEL` by C-string | Do not free |
+| `sel_getName` | `const char *sel_getName(SEL sel)`: Convert `SEL` back to C-string | Do not free |
 
 ## Safe Enumeration Pattern
 

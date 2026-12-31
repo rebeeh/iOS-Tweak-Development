@@ -91,21 +91,21 @@ See the [Examples Index](examples/README.md) and reusable starter [Templates](te
 
 Browse the [Documentation Hub](docs/README.md) or jump straight to a guide:
 
-- [Introduction](docs/introduction.md) — Ecosystem overview and philosophy
-- [iOS Architecture](docs/ios-architecture.md) — XNU, `dyld`, Mach-O, code signing, TXM, entitlements, sandbox
-- [Jailbreak Architecture](docs/jailbreak-architecture.md) — Dopamine, palera1n, Procursus, ElleKit vs. legacy engines
-- [Rootful vs. Rootless](docs/rootful-vs-rootless.md) — `/var/jb`, `THEOS_PACKAGE_SCHEME`, `<rootless.h>`
-- [Development Environment](docs/development-environment.md) — Toolchain setup & compatibility matrix
-- [Theos Architecture](docs/theos-architecture.md) — Build pipeline & Makefile variables
-- [Advanced Project Organization](docs/advanced-project-organization.md) — Scaling large tweaks (`Headers/`, `Shared/`, `SUBPROJECTS`, `layout/`)
-- [Logos Fundamentals](docs/logos-fundamentals.md) — Complete directive reference
-- [Objective-C Runtime](docs/objective-c-runtime.md) — `libobjc` APIs and type encodings
-- [Swift Runtime](docs/swift-runtime.md) — Dispatch, mangling, Orion, and Jinx
-- [Runtime Instrumentation](docs/runtime-instrumentation.md) — Frida, `fishhook`, Mach-O inspection, security mechanisms
-- [Debugging](docs/debugging.md) — `os_log`, LLDB, Safe Mode, crash analysis
-- [Packaging](docs/packaging.md) — `control`, filter `.plist`, installation methods
-- [Troubleshooting](docs/troubleshooting.md) — Common build, runtime, and PAC errors
-- [Glossary](docs/glossary.md) — Key terminology
+- [Introduction](docs/introduction.md): ecosystem overview and philosophy
+- [iOS Architecture](docs/ios-architecture.md): XNU, `dyld`, Mach-O, code signing, TXM, entitlements, and sandbox boundaries
+- [Jailbreak Architecture](docs/jailbreak-architecture.md): Dopamine, palera1n, Procursus, ElleKit, and legacy engines
+- [Rootful vs. Rootless](docs/rootful-vs-rootless.md): `/var/jb`, `THEOS_PACKAGE_SCHEME`, and `<rootless.h>`
+- [Development Environment](docs/development-environment.md): toolchain setup and compatibility matrix
+- [Theos Architecture](docs/theos-architecture.md): build pipeline and Makefile variables
+- [Advanced Project Organization](docs/advanced-project-organization.md): scaling large tweaks (`Headers/`, `Shared/`, `SUBPROJECTS`, `layout/`)
+- [Logos Fundamentals](docs/logos-fundamentals.md): complete directive reference
+- [Objective-C Runtime](docs/objective-c-runtime.md): `libobjc` APIs and type encodings
+- [Swift Runtime](docs/swift-runtime.md): dispatch, mangling, Orion, and Jinx
+- [Runtime Instrumentation](docs/runtime-instrumentation.md): Frida, `fishhook`, Mach-O inspection, and security mechanisms
+- [Debugging](docs/debugging.md): `os_log`, LLDB, Safe Mode, and crash analysis
+- [Packaging](docs/packaging.md): `control`, filter `.plist`, and installation methods
+- [Troubleshooting](docs/troubleshooting.md): common build, runtime, and PAC errors
+- [Glossary](docs/glossary.md): key terminology
 
 ---
 
